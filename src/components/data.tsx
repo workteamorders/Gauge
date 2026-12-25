@@ -103,7 +103,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       if (JSON.stringify(rules) !== JSON.stringify(alertsRef.current)) setAlerts(() => rules);
       for (const r of fired) {
         if (!r.hit) continue;
-        const body = `${metricLabel[r.metric]}: dari ${percent(r.hit.from)} ke ${percent(r.hit.to)}. ${dateTimeWita(r.hit.at)}, sumber ${r.hit.source}.`;
+        const body = `${metricLabel[r.metric]}: from ${percent(r.hit.from)} to ${percent(r.hit.to)}. ${dateTimeWita(r.hit.at)}, source ${r.hit.source}.`;
         toast(`Alert: ${r.label}`, body);
         if (readStore("notif") === "1" && "Notification" in window && Notification.permission === "granted") {
           try {
@@ -190,7 +190,7 @@ export function ToastItem({ title, body, onClose }: { title: string; body: strin
         <b>{title}</b>
         {body}
       </div>
-      <Button icon="close" aria-label="Tutup pemberitahuan" onClick={onClose} />
+      <Button icon="close" aria-label="Close message" onClick={onClose} />
     </div>
   );
 }
@@ -204,7 +204,7 @@ export function useHistory(): HistoryState & { retry: () => void } {
   useEffect(() => {
     const ctl = new AbortController();
     set({ state: "memuat", data: null });
-    fetch("/api/snapshot?bagian=riwayat", { signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(25_000)]) })
+    fetch("/api/snapshot?part=history", { signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(25_000)]) })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: HistoryPayload) => {
         if (d.version !== 1 || !Array.isArray(d.series)) throw new Error("bentuk");

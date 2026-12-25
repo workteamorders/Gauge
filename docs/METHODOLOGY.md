@@ -1,6 +1,6 @@
 # Metodologi
 
-Versi untuk pengguna ada di `/metodologi` dan menjadi acuan. Berkas ini menunjuk letak rumus di kode.
+Versi untuk pengguna ada di `/methodology` dan menjadi acuan. Berkas ini menunjuk letak rumus di kode.
 
 | Angka | Rumus | Kode |
 |---|---|---|

@@ -1,24 +1,24 @@
 @font-face {
-  font-family: "Source Serif";
-  src: url("../fonts/source-serif-4.woff2") format("woff2");
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 300 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Libre Franklin";
-  src: url("../fonts/libre-franklin.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Source Serif Fallback";
+  font-family: "Newsreader Fallback";
   src: local("Georgia"), local("Times New Roman");
-  size-adjust: 96%;
+  size-adjust: 94%;
 }
 @font-face {
-  font-family: "Libre Franklin Fallback";
+  font-family: "Figtree Fallback";
   src: local("Helvetica Neue"), local("Arial");
-  size-adjust: 103%;
+  size-adjust: 98%;
 }
 
 *,
@@ -51,14 +51,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: var(--w-bold);
+  font-weight: var(--w-display);
   line-height: var(--lh-tight);
   text-wrap: balance;
   margin: 0;
 }
 h1 {
   font-size: var(--t-6);
-  letter-spacing: -0.015em;
+  font-weight: var(--w-light);
+  letter-spacing: -0.02em;
 }
 h2 {
   font-size: var(--t-5);

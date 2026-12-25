@@ -25,7 +25,7 @@ export function rpcUrl(env: Env): string {
   const v = env.RPC_URL?.trim();
   if (!v) return RPC_PUBLIC;
   const u = new URL(v);
-  if (u.protocol !== "https:") throw new UpstreamError("RPC_URL harus https");
+  if (u.protocol !== "https:") throw new UpstreamError("RPC_URL must be https");
   return u.href;
 }
 
@@ -36,7 +36,7 @@ function allowed(url: string, env: Env): boolean {
 
 /** Satu pintu untuk semua panggilan ke hulu: allowlist, batas waktu, batas ukuran, validasi skema. */
 export async function readJson<S extends ZodType>(deps: Deps, url: string, schema: S, init: RequestInit = {}): Promise<output<S>> {
-  if (!allowed(url, deps.env)) throw new UpstreamError("host di luar allowlist");
+  if (!allowed(url, deps.env)) throw new UpstreamError("host not on the allowlist");
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), deps.timeoutMs ?? UPSTREAM_TIMEOUT_MS);
   try {
@@ -49,20 +49,20 @@ export async function readJson<S extends ZodType>(deps: Deps, url: string, schem
     });
     if (res.status !== 200) throw new UpstreamError(`HTTP ${res.status}`);
     const text = await res.text();
-    if (text.length > MAX_CHARS) throw new UpstreamError("respons terlalu besar");
+    if (text.length > MAX_CHARS) throw new UpstreamError("response too large");
     let json: unknown;
     try {
       json = JSON.parse(text);
     } catch {
-      throw new UpstreamError("JSON tidak valid");
+      throw new UpstreamError("invalid JSON");
     }
     const parsed = schema.safeParse(json);
-    if (!parsed.success) throw new UpstreamError("format tidak dikenal");
+    if (!parsed.success) throw new UpstreamError("unknown format");
     return parsed.data;
   } catch (e) {
     if (e instanceof UpstreamError) throw e;
-    if (ctl.signal.aborted) throw new UpstreamError("tidak menjawab dalam batas waktu");
-    throw new UpstreamError("tidak bisa dihubungi");
+    if (ctl.signal.aborted) throw new UpstreamError("no response within the time limit");
+    throw new UpstreamError("could not be reached");
   } finally {
     clearTimeout(timer);
   }

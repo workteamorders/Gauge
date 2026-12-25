@@ -36,6 +36,11 @@ function segments(points: readonly HistoryPoint[], get: (p: HistoryPoint) => num
   return d;
 }
 
+/** Letak ditulis lewat CSSOM supaya berkasnya meluncur ke titik terdekat (hanya transform). */
+const place = (x: number, y: number) => (el: SVGElement | null) => {
+  if (el) el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+};
+
 function niceTop(max: number): number {
   if (max <= 0) return 0.0001;
   const p = 10 ** Math.floor(Math.log10(max));
@@ -68,6 +73,8 @@ export function HistoryChart({ title, method, points, label, secondLabel, raw }:
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((k) => k * top);
   const cur = at === null ? null : (usable[at] ?? null);
 
+  const shown = cur ?? last;
+
   const move = (i: number) => setAt(Math.max(0, Math.min(usable.length - 1, i)));
   const onKey = (e: KeyboardEvent) => {
     const from = at ?? usable.length - 1;
@@ -86,14 +93,14 @@ export function HistoryChart({ title, method, points, label, secondLabel, raw }:
     setAt(near);
   };
   const read = (p: HistoryPoint) =>
-    `${dayWita(p.t)}: ${label} ${p.value === null ? "tidak tersedia" : percent(p.value)}${secondLabel ? `, ${secondLabel} ${p.second === null ? "tidak tersedia" : percent(p.second)}` : ""}`;
+    `${dayWita(p.t)}: ${label} ${p.value === null ? "not available" : percent(p.value)}${secondLabel ? `, ${secondLabel} ${p.second === null ? "not available" : percent(p.second)}` : ""}`;
 
   return (
     <figure className="chart">
       <figcaption>
         <b id={`${id}-t`}>{title}</b>
         <span className="small muted" id={`${id}-d`}>
-          {method} Sumbu tegak: persen per tahun. Sumbu datar: tanggal.
+          {method} Vertical axis: percent per year. Horizontal axis: date.
         </span>
       </figcaption>
       <p className="key">
@@ -142,23 +149,23 @@ export function HistoryChart({ title, method, points, label, secondLabel, raw }:
           {dayWita(last.t)}
         </text>
         {secondLabel && <path className="l2" d={segments(points, (p) => p.second, x, y)} />}
+        <path className="l1 l1-glow" d={segments(points, (p) => p.value, x, y)} />
         <path className="l1" d={segments(points, (p) => p.value, x, y)} />
-        {cur && (
-          <g>
-            <line className="cursor" x1={x(cur.t)} x2={x(cur.t)} y1={T} y2={H - B} />
-            {cur.value !== null && <circle className="p1" cx={x(cur.t)} cy={y(cur.value)} r="4.5" />}
-            {secondLabel && cur.second !== null && <circle className="p2" cx={x(cur.t)} cy={y(cur.second)} r="4.5" />}
-          </g>
-        )}
+        {/* Berkas cahaya berpindah dengan transform, jadi ia meluncur ke titik terdekat. */}
+        <g className="beam" data-on={cur !== null} ref={place(x(shown.t), 0)}>
+          <line className="cursor" x1="0" x2="0" y1={T} y2={H - B} />
+          {shown.value !== null && <circle className="p1" r="4.5" ref={place(0, y(shown.value))} />}
+          {secondLabel && shown.second !== null && <circle className="p2" r="4.5" ref={place(0, y(shown.second))} />}
+        </g>
       </svg>
-      <p className="readout">{cur ? read(cur) : `Titik terakhir, ${read(last)}. Geser penunjuk atau pakai panah kiri dan kanan.`}</p>
+      <p className="readout">{cur ? read(cur) : `Latest point, ${read(last)}. Move the pointer or use the left and right arrow keys.`}</p>
       <details>
-        <summary>Buka tabel riwayat</summary>
-        <div className="scroll-y" tabIndex={0} role="region" aria-label="Tabel riwayat">
+        <summary>Open history table</summary>
+        <div className="scroll-y" tabIndex={0} role="region" aria-label="History table">
           <table className="tbl plain">
             <thead>
               <tr>
-                <th scope="col">Tanggal</th>
+                <th scope="col">Date</th>
                 <th scope="col" className="r">
                   {label}
                 </th>
@@ -178,8 +185,8 @@ export function HistoryChart({ title, method, points, label, secondLabel, raw }:
               {[...points].reverse().map((p) => (
                 <tr key={p.t}>
                   <th scope="row">{dayWita(p.t)}</th>
-                  <td className="r num">{p.value === null ? "Tidak tersedia" : percent(p.value)}</td>
-                  {secondLabel && <td className="r num">{p.second === null ? "Tidak tersedia" : percent(p.second)}</td>}
+                  <td className="r num">{p.value === null ? "Not available" : percent(p.value)}</td>
+                  {secondLabel && <td className="r num">{p.second === null ? "Not available" : percent(p.second)}</td>}
                   {raw && <td className="r num">{raw.format(p)}</td>}
                 </tr>
               ))}

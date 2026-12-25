@@ -1,22 +1,20 @@
 import { dateTime } from "./format";
 
-/** Kalimat antarmuka dari brief bagian 8, kata demi kata. Diuji di tests/unit/copy.test.ts. */
+/** Kalimat antarmuka. Terjemahan Inggris dari brief bagian 8; padanannya ada di docs/COPY.md dan diuji. */
 export const copy = {
-  fresh: (epoch: number, source: string) => `Data diperbarui ${dateTime(epoch)} WITA dari ${source}.`,
-  stale: (epoch: number) => `Data basi sejak ${dateTime(epoch)} WITA. Angka di bawah mungkin sudah berubah.`,
-  sourceError: (source: string) => `Data dari ${source} tidak bisa diambil sekarang. Coba lagi, atau buka ${source} langsung.`,
-  missing: "Tidak tersedia dari sumber.",
-  unverified: "Sumber ini belum diverifikasi dan belum ditampilkan.",
-  reward: "Reward token ditampilkan terpisah dari base rate. Nilai reward berubah mengikuti harga token reward dan jumlah deposit.",
-  liquidity: "Likuiditas withdraw adalah perkiraan saat data dibaca dan bisa berubah.",
-  alertHeld: "Alert ditahan karena data terakhir basi.",
-  preview: "Pratinjau. Dashboard ini hanya menampilkan data dan tidak melakukan transaksi.",
+  fresh: (epoch: number, source: string) => `Data updated ${dateTime(epoch)} WITA from ${source}.`,
+  stale: (epoch: number) => `Data stale since ${dateTime(epoch)} WITA. The numbers below may have changed.`,
+  sourceError: (source: string) => `Data from ${source} cannot be fetched right now. Try again, or open ${source} directly.`,
+  missing: "Not available from source.",
+  unverified: "This source has not been verified and is not shown yet.",
+  reward: "Token rewards are shown separately from the base rate. Their value changes with the reward token price and the amount deposited.",
+  liquidity: "Withdrawable liquidity is an estimate at the time the data was read and can change.",
+  alertHeld: "Alert on hold because the latest data is stale.",
+  preview: "Preview. This dashboard only displays data and does not make transactions.",
   disclaimer:
-    "Rate berubah-ubah dan tidak dijamin. Penarikan bergantung pada likuiditas yang tersedia dan bisa tertunda. Imbal hasil masa lalu tidak menjamin imbal hasil berikutnya. Dashboard ini bukan nasihat keuangan dan tidak berafiliasi dengan Robinhood, Borro, Sushi, atau Morpho.",
-  /** Dari brief bagian 5. */
-  loading: "Memuat data pasar…",
-  /** Dari spesifikasi Bagian 0. */
-  alertScope: "Alert hanya diperiksa saat halaman ini terbuka.",
-  closedMarket: "Harga saham tidak diperbarui saat bursa tutup.",
-  historyMissing: "Riwayat tidak tersedia dari sumber.",
+    "Rates vary and are not guaranteed. Withdrawals depend on available liquidity and can be delayed. Past returns do not guarantee future returns. This dashboard is not financial advice and is not affiliated with Robinhood, Borro, Sushi, or Morpho.",
+  loading: "Loading market data…",
+  alertScope: "Alerts are only checked while this page is open.",
+  closedMarket: "Stock prices do not update while the exchange is closed.",
+  historyMissing: "History is not available from source.",
 } as const;

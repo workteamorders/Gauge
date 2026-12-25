@@ -11,6 +11,7 @@ const paths = {
   out: "M7 3.5H3.5V14.5H14.5V11M10 3.5H14.5V8M14.5 3.5 8.5 9.5",
   search: "M8 3a5 5 0 1 0 0 10A5 5 0 0 0 8 3ZM11.8 11.8 15.5 15.5",
   refresh: "M14.5 9A5.5 5.5 0 1 1 12.6 4.8M12.8 1.8V5.2H9.4",
+  chevron: "M6 3 12 9 6 15",
   up: "M9 15V3.5M4.5 8 9 3.5 13.5 8",
   down: "M9 3V14.5M4.5 10 9 14.5 13.5 10",
   sort: "M5.5 15V3.5M2.5 6.5 5.5 3.5 8.5 6.5M12.5 3V14.5M9.5 11.5 12.5 14.5 15.5 11.5",
@@ -22,20 +23,22 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 /** Satu keluarga: kisi 18, garis 1,5, ujung siku. */
-export function Icon({ name, ...rest }: { name: IconName } & SVGProps<SVGSVGElement>) {
+export function Icon({ name, className, ...rest }: { name: IconName } & SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false" {...rest}>
+    <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false" className={["ico", `ico-${name}`, className].filter(Boolean).join(" ")} {...rest}>
       <path d={paths[name]} />
     </svg>
   );
 }
 
-/** Tanda buku: baris angka dengan catatan pinggir. */
+/** Tiga garis lampu; sebagian menyala. Menyala berurutan saat ditunjuk. */
 export function BrandMark() {
   return (
-    <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
-      <path d="M2 4h17v3H2zM2 12.5h17v3H2zM2 21h17v3H2z" fill="currentColor" opacity=".38" />
-      <path d="M22 4h4v20h-4z" fill="currentColor" />
+    <svg className="mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+      <path className="mark-off" d="M2 6.5H26M2 14H26M2 21.5H26" />
+      <path className="mark-on m1" d="M2 6.5H8" />
+      <path className="mark-on m2" d="M2 14H20" />
+      <path className="mark-on m3" d="M2 21.5H12" />
     </svg>
   );
 }

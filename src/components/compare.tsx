@@ -17,12 +17,12 @@ export function CompareTable({ rows, onRemove, status }: { rows: NormalizedRow[]
   return (
     <table className="tbl plain compare" data-cols={rows.length}>
       <caption>
-        <b>Tabel 2. Perbandingan berdampingan</b>
-        <span>Urutan mengikuti pilihan, bukan peringkat.</span>
+        <b>Table 2. Side-by-side comparison</b>
+        <span>In the order you picked them, not a ranking.</span>
       </caption>
       <thead>
         <tr>
-          <th scope="col">Atribut</th>
+          <th scope="col">Attribute</th>
           {rows.map((r) => (
             <th key={r.id} scope="col" className="market-row">
               <Link href={detailHref(r.id)} prefetch={false}>
@@ -33,8 +33,8 @@ export function CompareTable({ rows, onRemove, status }: { rows: NormalizedRow[]
                 </span>
               </Link>
               {onRemove && (
-                <Button variant="ghost" size="sm" icon="close" onClick={() => onRemove(r.id)} aria-label={`Keluarkan ${rowTitle(r)}`}>
-                  Keluarkan
+                <Button variant="ghost" size="sm" icon="close" onClick={() => onRemove(r.id)} aria-label={`Remove ${rowTitle(r)}`}>
+                  Remove
                 </Button>
               )}
             </th>
@@ -53,7 +53,7 @@ export function CompareTable({ rows, onRemove, status }: { rows: NormalizedRow[]
           </tr>
         ))}
         <tr>
-          <th scope="row">Sumber dan waktu</th>
+          <th scope="row">Source and time</th>
           {rows.map((r) => (
             <td key={r.id} className="small">
               {status(r)}
@@ -73,7 +73,7 @@ export function Compare() {
   const { rows, sources, snapshot, loading, refresh } = useData();
   const ids = [...new Set((params.get("ids") ?? "").split(",").filter(Boolean))].slice(0, MAX_PICK);
   const chosen = ids.flatMap((id) => rows.find((r) => r.id === id) ?? []);
-  const go = (next: string[]) => router.replace(next.length ? `/bandingkan?ids=${next.map(encodeURIComponent).join(",")}` : "/bandingkan", { scroll: false });
+  const go = (next: string[]) => router.replace(next.length ? `/compare?ids=${next.map(encodeURIComponent).join(",")}` : "/compare", { scroll: false });
   const options = arrange(rows, defaultFilter, defaultSort).filter((r) => !ids.includes(r.id));
 
   if (!snapshot)
@@ -81,9 +81,9 @@ export function Compare() {
       <p role="status">{copy.loading}</p>
     ) : (
       <Notice status="error">
-        <p>Data pasar belum bisa diambil. Tidak ada angka pengganti yang ditampilkan.</p>
+        <p>Market data cannot be fetched yet. No substitute numbers are shown.</p>
         <Button size="sm" onClick={refresh}>
-          Coba lagi
+          Try again
         </Button>
       </Notice>
     );
@@ -93,13 +93,13 @@ export function Compare() {
       <div className="tools">
         <SelectField
           className="wide"
-          label="Tambah pasar"
+          label="Add a market"
           value=""
           disabled={ids.length >= MAX_PICK}
-          help={ids.length >= MAX_PICK ? `Paling banyak ${MAX_PICK} pasar. Keluarkan satu untuk mengganti.` : `${ids.length} dari ${MAX_PICK} terisi.`}
+          help={ids.length >= MAX_PICK ? `Up to ${MAX_PICK} markets. Remove one to swap.` : `${ids.length} of ${MAX_PICK} filled.`}
           onChange={(e) => e.target.value && go([...ids, e.target.value])}
         >
-          <option value="">Pilih pasar</option>
+          <option value="">Choose a market</option>
           {options.map((r) => (
             <option key={r.id} value={r.id}>
               {rowTitle(r)}
@@ -107,9 +107,9 @@ export function Compare() {
           ))}
         </SelectField>
       </div>
-      {ids.length > chosen.length && <Notice status="error">Sebagian pasar yang dipilih sedang tidak tersedia dari sumbernya, jadi tidak ditampilkan.</Notice>}
+      {ids.length > chosen.length && <Notice status="error">Some of the markets you picked are unavailable from their source right now, so they are not shown.</Notice>}
       {chosen.length === 0 ? (
-        <EmptyState title="Belum ada pasar yang dipilih">Pilih dua sampai tiga pasar dari daftar di atas, atau centang barisnya di tabel Pasar.</EmptyState>
+        <EmptyState title="No markets picked yet">Pick two or three markets from the list above, or tick them in the Markets table.</EmptyState>
       ) : (
         <>
           <MarkKey />
@@ -125,7 +125,7 @@ export function Compare() {
               ) : null;
             }}
           />
-          {chosen.length === 1 && <p>Pilih satu pasar lagi untuk membandingkan.</p>}
+          {chosen.length === 1 && <p>Pick one more market to compare.</p>}
           <p className="small muted">
             {copy.reward} {copy.liquidity}
           </p>

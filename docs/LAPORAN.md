@@ -5,8 +5,8 @@
 | Butir | Hasil |
 |---|---|
 | 14 kriteria brief bagian 10 | Lolos, masing-masing punya uji di `tests/e2e/situs.spec.ts` bernomor sama |
-| Uji unit | 47 lolos |
-| Uji alur | 25 lolos, Chromium |
+| Uji unit | 49 lolos |
+| Uji alur | 31 lolos, Chromium, termasuk 4 uji gerak kursor |
 | Aksesibilitas axe, WCAG 2.2 AA | 0 pelanggaran, 10 halaman, 390 dan 1440px |
 | Gulir horizontal | Tidak ada, 10 halaman, 360 sampai 1920px |
 | `guard:no-write`, `brand`, `copy`, `tokens`, `links`, `secrets` | 0 temuan |
@@ -18,12 +18,12 @@ Lighthouse, server lokal, `GAUGE_INDEKS=1`:
 
 | Halaman | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
 |---|---|---|---|---|---|---|
-| Pasar | 93 | 100 | 100 | 100 | 0,9 dtk | 0,055 |
-| Detail | 96 | 100 | 100 | 100 | 0,9 dtk | 0 |
-| Alert | 97 | 100 | 100 | 100 | 0,9 dtk | 0,011 |
-| Metodologi | 97 | 100 | 100 | 100 | 0,9 dtk | 0,03 |
+| Markets | 94 | 100 | 100 | 100 | 1,1 dtk | 0,062 |
+| Market detail | 100 | 100 | 100 | 100 | 0,9 dtk | 0 |
+| Alerts | 99 | 100 | 100 | 100 | 0,9 dtk | 0,01 |
+| Methodology | 99 | 100 | 100 | 100 | 1,1 dtk | 0,069 |
 
-Tanpa `GAUGE_INDEKS=1` skor SEO sekitar 65, karena mesin pencari sengaja ditolak. INP belum diukur di perangkat nyata. TBT 190 sampai 300 ms.
+Tanpa `GAUGE_INDEKS=1` skor SEO sekitar 65, karena mesin pencari sengaja ditolak. INP belum diukur di perangkat nyata. TBT 80 sampai 260 ms.
 
 ## Belum terbukti
 

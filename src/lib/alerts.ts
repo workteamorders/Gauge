@@ -4,7 +4,7 @@ export type AlertMetric = "baseRate" | "netRate" | "rewardRate";
 export type AlertKind = "naik" | "turun" | "ubah";
 export type AlertStatus = "aktif" | "ditahan" | "terpicu";
 
-export const metricLabel: Record<AlertMetric, string> = { baseRate: "Basis", netRate: "Setelah fee", rewardRate: "Reward" };
+export const metricLabel: Record<AlertMetric, string> = { baseRate: "Base rate", netRate: "After fees", rewardRate: "Reward" };
 
 export interface AlertRule {
   id: string;
@@ -37,7 +37,7 @@ export function parsePercent(text: string): number | null {
   return v > 0 && v <= 10000 ? v / 100 : null;
 }
 
-const HELD_MISSING = "Alert ditahan karena angka ini tidak tersedia dari sumber.";
+export const HELD_MISSING = "Alert on hold because this number is not available from source.";
 
 /**
  * Evaluasi murni. Hanya data segar yang boleh memicu; data basi atau kosong menahan alert.

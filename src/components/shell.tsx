@@ -9,18 +9,18 @@ import { BrandMark } from "./icons";
 import { Button, Dialog } from "./ui";
 
 const links = [
-  ["/", "Pasar"],
-  ["/bandingkan", "Bandingkan"],
-  ["/alert", "Alert"],
-  ["/metodologi", "Metodologi"],
-  ["/risiko", "Risiko"],
+  ["/", "Markets"],
+  ["/compare", "Compare"],
+  ["/alerts", "Alerts"],
+  ["/methodology", "Methodology"],
+  ["/risk", "Risk"],
 ] as const;
 
 function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
-  const current = (href: string) => (href === "/" ? path === "/" || path.startsWith("/pasar") : path.startsWith(href));
+  const current = (href: string) => (href === "/" ? path === "/" || path.startsWith("/market") : path.startsWith(href));
   return (
-    <nav className="nav" aria-label="Utama">
+    <nav className="nav" aria-label="Main">
       {links.map(([href, label]) => (
         <Link key={href} href={href} aria-current={current(href) ? "page" : undefined} onClick={onNavigate}>
           {label}
@@ -64,10 +64,10 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <p className="prose">{copy.disclaimer}</p>
-        <nav aria-label="Kaki halaman">
-          <Link href="/metodologi">Metodologi dan sumber</Link>
-          <Link href="/risiko">Risiko dan disclaimer</Link>
-          <Link href="/risiko#privasi">Privasi</Link>
+        <nav aria-label="Footer">
+          <Link href="/methodology">Methodology and sources</Link>
+          <Link href="/risk">Risk and disclaimer</Link>
+          <Link href="/risk#privacy">Privacy</Link>
         </nav>
       </div>
     </footer>

@@ -57,7 +57,7 @@ async function fetchMorpho(deps: Deps): Promise<{ data: MorphoBundle; sourceRead
   const get = morphoGet(deps);
   const list = await get(`/v0/blue/markets?chain_id=${CHAIN_ID}&listed=true`, morphoMarkets);
   const { selected, excluded } = selectMarkets(list.data);
-  if (selected.length === 0) throw new UpstreamError("tidak ada pasar yang dikenal");
+  if (selected.length === 0) throw new UpstreamError("no known markets");
   const used = selected.slice(0, MORPHO_MAX_MARKETS);
   const parts = await Promise.all(
     used.map(async (m) => {
@@ -70,7 +70,7 @@ async function fetchMorpho(deps: Deps): Promise<{ data: MorphoBundle; sourceRead
     }),
   );
   const failed = parts.filter((p) => !p.state || !p.apy).length;
-  if (failed > parts.length / 2) throw new UpstreamError("sebagian besar pasar tidak menjawab");
+  if (failed > parts.length / 2) throw new UpstreamError("most markets did not respond");
   const blocks = parts.flatMap((p) => [p.state?.last_indexed_block, p.apy?.last_indexed_block]).filter((b) => b !== undefined);
   /** Blok tertua yang dipakai, supaya umur data tidak pernah terlihat lebih muda dari kenyataannya. */
   const readAt = await blockTime(deps, Math.min(...blocks));
@@ -147,11 +147,11 @@ export async function buildSnapshot(deps: Deps, cache: CacheLike): Promise<Snaps
       lastAttemptAt: null,
       ageSeconds: null,
       staleAfter: null,
-      message: "Sumber ini belum diverifikasi dan belum ditampilkan.",
+      message: "This source has not been verified and is not shown yet.",
     },
-    source("borro-stats", "Borro, ringkasan", `${BORRO}/stats.json`, "pendukung", "borro-stats", stats),
-    source("borro-drip", "Borro, reward $BORRO", `${BORRO}/drip-rate.json`, "pendukung", "borro-drip", drip),
-    source("borro-income", "Borro, riwayat nilai share", `${BORRO}/income-history.json`, "pendukung", "borro-income", income),
+    source("borro-stats", "Borro summary", `${BORRO}/stats.json`, "pendukung", "borro-stats", stats),
+    source("borro-drip", "Borro $BORRO rewards", `${BORRO}/drip-rate.json`, "pendukung", "borro-drip", drip),
+    source("borro-income", "Borro share value history", `${BORRO}/income-history.json`, "pendukung", "borro-income", income),
   );
 
   const rows: NormalizedRow[] = [];
@@ -194,7 +194,7 @@ export async function buildHistory(deps: Deps, cache: CacheLike): Promise<Histor
             });
             last = Math.max(last, points.at(-1)!.timestamp);
           }
-          if (last === 0) throw new UpstreamError("tidak ada riwayat");
+          if (last === 0) throw new UpstreamError("no history");
           return { data, sourceReadAt: last };
         })
       : Promise.resolve(null),

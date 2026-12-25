@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { metricLabel, parsePercent, rearm, type AlertKind, type AlertMetric, type AlertRule } from "@/lib/alerts";
+import { HELD_MISSING, metricLabel, parsePercent, rearm, type AlertKind, type AlertMetric, type AlertRule } from "@/lib/alerts";
 import { copy } from "@/lib/copy";
 import { dateTimeWita, percent } from "@/lib/format";
 import { readStore, writeStore } from "@/lib/storage";
@@ -11,19 +11,19 @@ import { useData } from "./data";
 import { Icon, type IconName } from "./icons";
 import { Button, Dialog, EmptyState, Notice, SelectField, TextField } from "./ui";
 
-const kindText: Record<AlertKind, string> = { naik: "naik melewati", turun: "turun melewati", ubah: "berubah paling sedikit" };
-const THRESHOLD_ERROR = "Isi angka di atas 0, paling banyak 4 desimal. Contoh: 3,5";
+const kindText: Record<AlertKind, string> = { naik: "rises past", turun: "falls past", ubah: "changes by at least" };
+const THRESHOLD_ERROR = "Enter a number above 0, up to 4 decimals. Example: 3.5";
 const MAX_ALERTS = 20;
 
 const states: Record<AlertRule["status"], { icon: IconName; text: string; s: string }> = {
-  aktif: { icon: "bell", text: "Aktif", s: "ok" },
-  ditahan: { icon: "hold", text: "Ditahan", s: "stale" },
-  terpicu: { icon: "ok", text: "Terpicu", s: "info" },
+  aktif: { icon: "bell", text: "Active", s: "ok" },
+  ditahan: { icon: "hold", text: "On hold", s: "stale" },
+  terpicu: { icon: "ok", text: "Triggered", s: "info" },
 };
 
 export function AlertItem({ rule, current, onDelete, onRearm }: { rule: AlertRule; current: number | null; onDelete: () => void; onRearm: () => void }) {
   const st = states[rule.status];
-  const unit = rule.kind === "ubah" ? `${percent(rule.threshold).replace("%", "")} poin persentase` : percent(rule.threshold);
+  const unit = rule.kind === "ubah" ? `${percent(rule.threshold).replace("%", "")} percentage points` : percent(rule.threshold);
   return (
     <li className="alert-item">
       <div className="row">
@@ -34,22 +34,22 @@ export function AlertItem({ rule, current, onDelete, onRearm }: { rule: AlertRul
         </span>
       </div>
       <p>
-        {metricLabel[rule.metric]} {kindText[rule.kind]} {unit}. Nilai sekarang: {current === null ? "tidak tersedia" : percent(current)}.
+        {metricLabel[rule.metric]} {kindText[rule.kind]} {unit}. Current value: {current === null ? "not available" : percent(current)}.
       </p>
       {rule.holdReason && rule.status === "ditahan" && <p className="small muted">{rule.holdReason}</p>}
       {rule.hit && (
         <p className="small">
-          Dari {percent(rule.hit.from)} ke {percent(rule.hit.to)}, {dateTimeWita(rule.hit.at)}, sumber {rule.hit.source}.
+          From {percent(rule.hit.from)} to {percent(rule.hit.to)}, {dateTimeWita(rule.hit.at)}, source {rule.hit.source}.
         </p>
       )}
       <div className="actions">
         {rule.status === "terpicu" && (
           <Button size="sm" onClick={onRearm}>
-            Pasang ulang
+            Set again
           </Button>
         )}
         <Button size="sm" variant="danger" onClick={onDelete}>
-          Hapus alert
+          Delete alert
         </Button>
       </div>
     </li>
@@ -65,12 +65,12 @@ function NotificationControl() {
     setOn(readStore("notif") === "1");
   }, []);
   if (perm === null) return null;
-  if (perm === "tidak-didukung") return <p className="small muted">Peramban ini tidak mendukung notifikasi. Alert tetap tampil di halaman.</p>;
-  if (perm === "denied") return <p className="small muted">Notifikasi diblokir di pengaturan peramban. Alert tetap tampil di halaman.</p>;
+  if (perm === "tidak-didukung") return <p className="small muted">This browser does not support notifications. Alerts still appear on the page.</p>;
+  if (perm === "denied") return <p className="small muted">Notifications are blocked in your browser settings. Alerts still appear on the page.</p>;
   const active = perm === "granted" && on;
   return (
     <div className="stack">
-      <p className="small muted">Notifikasi peramban bersifat tambahan dan hanya bekerja selama halaman ini terbuka.</p>
+      <p className="small muted">Browser notifications are optional and only work while this page is open.</p>
       <Button
         icon="bell"
         aria-pressed={active}
@@ -85,10 +85,10 @@ function NotificationControl() {
           if (p !== "granted") return;
           writeStore("notif", "1");
           setOn(true);
-          toast("Notifikasi peramban menyala", copy.alertScope);
+          toast("Browser notifications on", copy.alertScope);
         }}
       >
-        {active ? "Matikan notifikasi peramban" : "Izinkan notifikasi peramban"}
+        {active ? "Turn off browser notifications" : "Allow browser notifications"}
       </Button>
     </div>
   );
@@ -112,14 +112,14 @@ export function Alerts() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const t = parsePercent(threshold);
-    const next = { ...(row ? {} : { row: "Pilih satu pasar dari daftar." }), ...(t === null ? { threshold: THRESHOLD_ERROR } : {}) };
+    const next = { ...(row ? {} : { row: "Choose a market from the list." }), ...(t === null ? { threshold: THRESHOLD_ERROR } : {}) };
     setErrors(next);
     if (!row || t === null) {
       (e.currentTarget as HTMLFormElement).querySelector<HTMLElement>(row ? "input" : "select")?.focus();
       return;
     }
     if (alerts.length >= MAX_ALERTS) {
-      toast("Alert belum disimpan", `Paling banyak ${MAX_ALERTS} alert. Hapus salah satu dulu.`);
+      toast("Alert not saved", `Up to ${MAX_ALERTS} alerts. Delete one first.`);
       return;
     }
     const fresh = held === "ok" && !(metric === "rewardRate" && row.rewardStale);
@@ -134,58 +134,58 @@ export function Alerts() {
       reference: fresh ? value : null,
       createdAt: Math.floor(Date.now() / 1000),
       status: fresh && value !== null ? "aktif" : "ditahan",
-      holdReason: !fresh ? copy.alertHeld : value === null ? "Alert ditahan karena angka ini tidak tersedia dari sumber." : null,
+      holdReason: !fresh ? copy.alertHeld : value === null ? HELD_MISSING : null,
       hit: null,
     };
     setAlerts((p) => [rule, ...p]);
     setThreshold("");
-    toast("Alert tersimpan", `${rule.label}. ${copy.alertScope}`);
+    toast("Alert saved", `${rule.label}. ${copy.alertScope}`);
   };
 
   return (
     <div className="alert-grid">
       <form className="form" onSubmit={submit} noValidate aria-labelledby="form-judul">
-        <h2 id="form-judul">Pasang alert</h2>
+        <h2 id="form-judul">Set an alert</h2>
         <Notice status="info">{copy.alertScope}</Notice>
         <SelectField
-          label="Pasar"
+          label="Market"
           value={rowId}
           error={errors.row}
           disabled={!snapshot}
-          help={snapshot ? undefined : loading ? copy.loading : "Data pasar belum bisa diambil."}
+          help={snapshot ? undefined : loading ? copy.loading : "Market data cannot be fetched yet."}
           onChange={(e) => {
             setRowId(e.target.value);
             setErrors((x) => ({ ...(x.threshold ? { threshold: x.threshold } : {}) }));
           }}
         >
-          <option value="">Pilih pasar</option>
+          <option value="">Choose a market</option>
           {sorted.map((r) => (
             <option key={r.id} value={r.id}>
               {rowTitle(r)}
             </option>
           ))}
         </SelectField>
-        <SelectField label="Angka yang dipantau" value={metric} onChange={(e) => setMetric(e.target.value as AlertMetric)}>
+        <SelectField label="Number to watch" value={metric} onChange={(e) => setMetric(e.target.value as AlertMetric)}>
           {(Object.keys(metricLabel) as AlertMetric[]).map((m) => (
             <option key={m} value={m}>
               {metricLabel[m]}
             </option>
           ))}
         </SelectField>
-        <SelectField label="Kapan memberi tahu" value={kind} onChange={(e) => setKind(e.target.value as AlertKind)}>
-          <option value="naik">Naik melewati ambang</option>
-          <option value="turun">Turun melewati ambang</option>
-          <option value="ubah">Berubah lebih dari sekian poin</option>
+        <SelectField label="When to tell you" value={kind} onChange={(e) => setKind(e.target.value as AlertKind)}>
+          <option value="naik">Rises past the threshold</option>
+          <option value="turun">Falls past the threshold</option>
+          <option value="ubah">Changes by a set number of points</option>
         </SelectField>
         <TextField
-          label={kind === "ubah" ? "Perubahan, dalam poin persentase" : "Ambang, dalam persen per tahun"}
+          label={kind === "ubah" ? "Change, in percentage points" : "Threshold, in percent per year"}
           inputMode="decimal"
-          placeholder="Contoh: 3,5"
+          placeholder="Example: 3.5"
           autoComplete="off"
           maxLength={10}
           value={threshold}
           error={errors.threshold}
-          help={row ? `Nilai sekarang: ${value === null ? copy.missing : percent(value)}` : undefined}
+          help={row ? `Current value: ${value === null ? copy.missing : percent(value)}` : undefined}
           onChange={(e) => {
             setThreshold(e.target.value);
             /** Galat hilang begitu isian benar, bukan saat blur, supaya tombol tidak bergeser ketika sedang diklik. */
@@ -196,17 +196,17 @@ export function Alerts() {
           }}
         />
         <Button type="submit" variant="primary">
-          Simpan alert
+          Save alert
         </Button>
-        <p className="help">Tersimpan di perangkat ini saja. Tidak ada yang dikirim ke server.</p>
+        <p className="help">Stored on this device only. Nothing is sent to a server.</p>
       </form>
 
       <section className="stack" aria-labelledby="daftar-judul">
-        <h2 id="daftar-judul">Daftar alert</h2>
+        <h2 id="daftar-judul">Your alerts</h2>
         <p>{copy.alertScope}</p>
-        {!alertsPersisted && <Notice status="error">Peramban menolak penyimpanan. Alert akan hilang saat halaman ditutup.</Notice>}
+        {!alertsPersisted && <Notice status="error">Your browser refused storage. Alerts will be lost when you close the page.</Notice>}
         {alerts.length === 0 ? (
-          <EmptyState title="Belum ada alert">Pilih pasar dan ambang di formulir, lalu simpan. Alert pertama akan tampil di sini.</EmptyState>
+          <EmptyState title="No alerts yet">Choose a market and a threshold in the form, then save. Your first alert will appear here.</EmptyState>
         ) : (
           <ul>
             {alerts.map((a) => (
@@ -227,10 +227,10 @@ export function Alerts() {
         <NotificationControl />
       </section>
 
-      <Dialog open={deleting !== null} title="Hapus alert ini?" onClose={() => setDeleting(null)}>
-        <p>{deleting?.label}. Alert yang dihapus tidak bisa dikembalikan.</p>
+      <Dialog open={deleting !== null} title="Delete this alert?" onClose={() => setDeleting(null)}>
+        <p>{deleting?.label}. A deleted alert cannot be restored.</p>
         <div className="dialog-actions">
-          <Button onClick={() => setDeleting(null)}>Batal</Button>
+          <Button onClick={() => setDeleting(null)}>Cancel</Button>
           <Button
             variant="danger"
             onClick={() => {
@@ -238,7 +238,7 @@ export function Alerts() {
               setDeleting(null);
             }}
           >
-            Hapus alert
+            Delete alert
           </Button>
         </div>
       </Dialog>

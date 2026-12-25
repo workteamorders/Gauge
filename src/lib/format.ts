@@ -1,20 +1,20 @@
 import type { N } from "./numbers";
 
 /** Teks tetap dari brief bagian 8. */
-export const MISSING = "Tidak tersedia dari sumber.";
+export const MISSING = "Not available from source.";
 
-const pct2 = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pctFull = new Intl.NumberFormat("id-ID", { maximumSignificantDigits: 6 });
-const int = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
-const two = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const six = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 6 });
+const pct2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pctFull = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 });
+const int = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const two = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const six = new Intl.NumberFormat("en-US", { maximumFractionDigits: 6 });
 
-/** Pecahan (0,0363) ke "3,63%". Nilai bukan nol di bawah 0,005% menjadi "<0,01%". */
+/** Pecahan (0,0363) ke "3.63%". Nilai bukan nol di bawah 0,005% menjadi "<0.01%". */
 export function percent(v: N): string {
   if (v === null) return MISSING;
   const p = v * 100;
   if (p === 0) return "0%";
-  if (Math.abs(p) < 0.005) return p > 0 ? "<0,01%" : ">-0,01%";
+  if (Math.abs(p) < 0.005) return p > 0 ? "<0.01%" : ">-0.01%";
   return `${pct2.format(p)}%`;
 }
 
@@ -27,29 +27,29 @@ export function percentFull(v: N): string {
 export function money(v: N, unit: "USD" | "USDG"): string {
   if (v === null) return MISSING;
   if (v === 0) return `0 ${unit}`;
-  if (v < 0.01) return `<0,01 ${unit}`;
+  if (v < 0.01) return `<0.01 ${unit}`;
   return `${v < 1000 ? two.format(v) : int.format(v)} ${unit}`;
 }
 
 export function quantity(v: N, unit: string): string {
   if (v === null) return MISSING;
-  if (v > 0 && v < 0.000001) return `<0,000001 ${unit}`;
+  if (v > 0 && v < 0.000001) return `<0.000001 ${unit}`;
   return `${six.format(v)} ${unit}`;
 }
 
 export function duration(seconds: N): string {
   if (seconds === null) return MISSING;
-  if (seconds < 60) return `${Math.round(seconds)} dtk`;
-  if (seconds < 3600) return `${Math.floor(seconds / 60)} mnt`;
+  if (seconds < 60) return `${Math.round(seconds)}s`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m`;
   if (seconds < 86400) {
     const m = Math.floor((seconds % 3600) / 60);
-    return `${Math.floor(seconds / 3600)} jam${m ? ` ${m} mnt` : ""}`;
+    return `${Math.floor(seconds / 3600)}h${m ? ` ${m}m` : ""}`;
   }
   const h = Math.floor((seconds % 86400) / 3600);
-  return `${Math.floor(seconds / 86400)} hari${h ? ` ${h} jam` : ""}`;
+  return `${Math.floor(seconds / 86400)}d${h ? ` ${h}h` : ""}`;
 }
 
-const parts = new Intl.DateTimeFormat("id-ID", {
+const parts = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Makassar",
   day: "numeric",
   month: "short",
@@ -61,10 +61,10 @@ const parts = new Intl.DateTimeFormat("id-ID", {
 
 function wita(epoch: number) {
   const p = Object.fromEntries(parts.formatToParts(new Date(epoch * 1000)).map((x) => [x.type, x.value]));
-  return { date: `${p.day} ${p.month} ${p.year}`, clock: `${p.hour}.${p.minute}` };
+  return { date: `${p.day} ${p.month} ${p.year}`, clock: `${p.hour}:${p.minute}` };
 }
 
-/** "24 Des 2026 23.19" tanpa penanda zona; pemanggil menulis WITA, sesuai kalimat brief. */
+/** "24 Dec 2026 23:19" tanpa penanda zona; pemanggil menulis WITA, sesuai kalimat brief. */
 export function dateTime(epoch: number): string {
   const w = wita(epoch);
   return `${w.date} ${w.clock}`;

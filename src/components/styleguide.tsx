@@ -10,8 +10,9 @@ import { HistoryChart } from "./chart";
 import { CompareTable } from "./compare";
 import { ToastItem } from "./data";
 import { Figure, MarkKey } from "./figure";
+import { Lamp, LampSplit } from "./lamp";
 import { Icon, type IconName } from "./icons";
-import { Columns, MarketRow, SkeletonRows, TableHead } from "./market-table";
+import { Columns, GroupRow, MarketRow, SkeletonRows, TableHead } from "./market-table";
 import { SourceLine } from "./source-status";
 import { Button, Dialog, EmptyState, Notice, SelectField, StatusBadge, TextField } from "./ui";
 
@@ -34,7 +35,7 @@ const base: NormalizedRow = {
   sourceId: "borro",
   kind: "S1",
   symbol: "AAA",
-  name: "Contoh Perusahaan A",
+  name: "Sample Company A",
   variant: null,
   amountUnit: "USD",
   baseRate: 0.0123,
@@ -52,7 +53,7 @@ const base: NormalizedRow = {
   suppliedTokens: 1250,
   borrowedTokens: 762.5,
   withdrawableTokens: 487.5,
-  rewardToken: "CONTOH",
+  rewardToken: "SAMPLE",
   rewardStale: false,
   liquidityNote: null,
   sourceReadAt: T - 30,
@@ -65,18 +66,18 @@ const base: NormalizedRow = {
     withdrawable: { origin: "hitung" },
     feedAgeSeconds: { origin: "sumber" },
   },
-  links: { protocol: "https://borro.markets", protocolName: "Contoh", explorer: "https://borro.markets" },
+  links: { protocol: "https://borro.markets", protocolName: "Sample", explorer: "https://borro.markets" },
   notices: [],
 };
 const samples: NormalizedRow[] = [
   base,
-  { ...base, id: "contoh:2", symbol: "BBB", name: "Contoh nilai sangat kecil dan nol", baseRate: 0.000004, rewardRate: 0, netRate: 0.000004, sizeUsd: 0.42, withdrawable: 0.001, feedAgeSeconds: 190000 },
-  { ...base, id: "contoh:3", symbol: "CCC", name: "Contoh field kosong dan reward basi", baseRate: null, netRate: null, rewardStale: true, withdrawable: null, feedAgeSeconds: null },
+  { ...base, id: "contoh:2", symbol: "BBB", name: "Sample with tiny and zero values", baseRate: 0.000004, rewardRate: 0, netRate: 0.000004, sizeUsd: 0.42, withdrawable: 0.001, feedAgeSeconds: 190000 },
+  { ...base, id: "contoh:3", symbol: "CCC", name: "Sample with missing fields and a stale reward", baseRate: null, netRate: null, rewardStale: true, withdrawable: null, feedAgeSeconds: null },
 ];
 
-const alertBase: AlertRule = { id: "1", rowId: "contoh:1", label: "AAA, Lending saham", metric: "baseRate", kind: "naik", threshold: 0.02, reference: 0.0123, createdAt: T, status: "aktif", holdReason: null, hit: null };
+const alertBase: AlertRule = { id: "1", rowId: "contoh:1", label: "AAA, Stock lending", metric: "baseRate", kind: "naik", threshold: 0.02, reference: 0.0123, createdAt: T, status: "aktif", holdReason: null, hit: null };
 
-const colors = ["surface", "surface-2", "surface-3", "text", "text-muted", "accent", "accent-strong", "accent-soft", "ok", "warning", "danger", "info", "off", "rule", "control-border"];
+const colors = ["surface", "surface-2", "surface-3", "lamp", "lamp-off", "text", "text-muted", "accent", "accent-strong", "accent-soft", "ok", "warning", "danger", "info", "off", "rule", "control-border"];
 const icons: IconName[] = ["ok", "stale", "error", "disabled", "menu", "close", "back", "out", "search", "refresh", "up", "down", "sort", "bell", "hold", "note"];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -102,11 +103,11 @@ export function Styleguide() {
       <div className="page-head">
         <h1>Styleguide</h1>
         <p>
-          Halaman internal. Semua angka di halaman ini <span className="sample">CONTOH</span>, bukan data pasar.
+          Internal page. Every number here is a <span className="sample">SAMPLE</span>, not market data.
         </p>
       </div>
 
-      <Block title="Warna">
+      <Block title="Color">
         <div className="sg-grid">
           {colors.map((c) => (
             <div className="sw" key={c}>
@@ -117,16 +118,16 @@ export function Styleguide() {
         </div>
       </Block>
 
-      <Block title="Tipografi">
-        <h1>Judul halaman, Source Serif 4</h1>
-        <h2>Judul bagian</h2>
-        <h3>Judul kecil</h3>
-        <p className="prose">Teks isi, Libre Franklin 16px dengan tinggi baris 1,6. Angka selalu memakai Source Serif 4, karena angka tabularnya sejajar.</p>
-        <p className="num">0123456789 1.234.567,89</p>
-        <p className="small muted">Teks kecil dan redup, 14px.</p>
+      <Block title="Type">
+        <h1>Page title, Newsreader</h1>
+        <h2>Section title</h2>
+        <h3>Small title</h3>
+        <p className="prose">Body text, Figtree 16px with 1.6 line height. Numbers always use Newsreader, because its tabular figures line up.</p>
+        <p className="num">0123456789 1,234,567.89</p>
+        <p className="small muted">Small muted text, 14px.</p>
       </Block>
 
-      <Block title="Ikon">
+      <Block title="Icons">
         <div className="sg-grid">
           {icons.map((i) => (
             <span key={i} title={i}>
@@ -136,53 +137,53 @@ export function Styleguide() {
         </div>
       </Block>
 
-      <Block title="Tombol">
+      <Block title="Buttons">
         {(["primary", "secondary", "ghost", "danger"] as const).map((v) => (
           <div className="sg-grid" key={v}>
             <Button variant={v} size="sm">
-              Kecil
+              Small
             </Button>
-            <Button variant={v}>Sedang</Button>
+            <Button variant={v}>Medium</Button>
             <Button variant={v} size="lg">
-              Besar
+              Large
             </Button>
             <Button variant={v} icon="bell">
-              Dengan ikon
+              With icon
             </Button>
             <Button variant={v} busy>
-              Memuat data
+              Loading data
             </Button>
             <Button variant={v} disabled>
-              Nonaktif
+              Disabled
             </Button>
-            <Button variant={v} icon="close" aria-label="Contoh ikon saja" />
+            <Button variant={v} icon="close" aria-label="Icon-only sample" />
           </div>
         ))}
       </Block>
 
-      <Block title="Formulir">
+      <Block title="Forms">
         <div className="tools">
-          <TextField label="Teks" placeholder="Contoh: 3,5" help="Teks bantu di bawah field." />
-          <TextField label="Teks, galat" defaultValue="abc" error="Isi angka di atas 0, paling banyak 4 desimal. Contoh: 3,5" />
-          <TextField label="Teks, nonaktif" disabled defaultValue="Tidak bisa diubah" />
-          <SelectField label="Pilihan">
-            <option>Semua jenis</option>
+          <TextField label="Text" placeholder="Example: 3.5" help="Help text under the field." />
+          <TextField label="Text, error" defaultValue="abc" error="Enter a number above 0, up to 4 decimals. Example: 3.5" />
+          <TextField label="Text, disabled" disabled defaultValue="Cannot be changed" />
+          <SelectField label="Select">
+            <option>All</option>
           </SelectField>
         </div>
         <div className="sg-grid">
           <label className="radio">
-            <input type="checkbox" defaultChecked /> Terpilih
+            <input type="checkbox" defaultChecked /> Checked
           </label>
           <label className="radio">
-            <input type="checkbox" /> Tidak terpilih
+            <input type="checkbox" /> Unchecked
           </label>
           <label className="radio">
-            <input type="checkbox" disabled /> Nonaktif
+            <input type="checkbox" disabled /> Disabled
           </label>
         </div>
       </Block>
 
-      <Block title="Status data">
+      <Block title="Data status">
         <div className="sg-grid">
           <StatusBadge status="ok" />
           <StatusBadge status="stale" />
@@ -190,17 +191,25 @@ export function Styleguide() {
           <StatusBadge status="disabled" />
         </div>
         <ul className="sources">
-          <SourceLine s={src("borro", "Segar", "ok")} />
-          <SourceLine s={src("morpho", "Basi", "stale")} />
-          <SourceLine s={src("borro-stats", "Gagal", "error")} />
-          <SourceLine s={src("sushi", "Nonaktif", "disabled")} />
+          <SourceLine s={src("borro", "Fresh", "ok")} />
+          <SourceLine s={src("morpho", "Stale", "stale")} />
+          <SourceLine s={src("borro-stats", "Failed", "error")} />
+          <SourceLine s={src("sushi", "Inactive", "disabled")} />
         </ul>
         <Notice status="stale">{copy.stale(T - 5400)}</Notice>
-        <Notice status="error">{copy.sourceError("Contoh")}</Notice>
+        <Notice status="error">{copy.sourceError("Sample")}</Notice>
         <Notice status="info">{copy.alertScope}</Notice>
       </Block>
 
-      <Block title="Angka berlabel">
+      <Block title="Lamps">
+        <p>The warm color means one thing only: withdrawable. Point at a line to see it brighten.</p>
+        <Lamp share={0.12} />
+        <Lamp share={0.6} />
+        <Lamp share={1} />
+        <LampSplit share={0.35} lit="Withdrawable 35.00%" dim="On loan 65.00%" />
+      </Block>
+
+      <Block title="Labelled numbers">
         <MarkKey />
         <dl className="figures">
           {samples.map((r) => (
@@ -217,20 +226,22 @@ export function Styleguide() {
         </dl>
       </Block>
 
-      <Block title="Tabel pasar">
+      <Block title="Market table">
         <p>
-          <span className="sample">CONTOH</span>
+          <span className="sample">SAMPLE</span>
         </p>
         <table className="tbl markets" role="table">
           <Columns />
           <TableHead sort={sort} set={setSort} />
           <tbody role="rowgroup">
+            <GroupRow group={{ symbol: "AAA", name: "Sample Company A", rows: samples, largest: base }} open stale changed={new Set()} onToggle={noop} />
             {samples.map((r, i) => (
               <MarketRow
                 key={r.id}
                 row={r}
-                source={src("borro", "Contoh", i === 2 ? "stale" : "ok")}
-                groupStart
+                source={src("borro", "Sample", i === 2 ? "stale" : "ok")}
+               
+                child={i > 0}
                 active={i === 1}
                 picked={i === 0}
                 pickDisabled={i === 2}
@@ -242,49 +253,49 @@ export function Styleguide() {
             ))}
           </tbody>
         </table>
-        <p>Memuat:</p>
+        <p>Loading:</p>
         <table className="tbl markets">
           <Columns />
           <SkeletonRows n={2} />
         </table>
       </Block>
 
-      <Block title="Panel bandingkan">
+      <Block title="Compare panel">
         <p>
-          <span className="sample">CONTOH</span>
+          <span className="sample">SAMPLE</span>
         </p>
         <CompareTable rows={samples} onRemove={noop} status={() => <StatusBadge status="ok" />} />
       </Block>
 
-      <Block title="Grafik riwayat">
+      <Block title="History chart">
         <p>
-          <span className="sample">CONTOH</span>
+          <span className="sample">SAMPLE</span>
         </p>
-        <HistoryChart title="Contoh grafik dengan bagian kosong" method="Angka contoh." points={points} label="Supply rate" secondLabel="Borrow rate" />
+        <HistoryChart title="Sample chart with a gap" method="Sample numbers." points={points} label="Supply rate" secondLabel="Borrow rate" />
       </Block>
 
-      <Block title="Alert">
+      <Block title="Alerts">
         <ul>
           <AlertItem rule={alertBase} current={0.0123} onDelete={noop} onRearm={noop} />
           <AlertItem rule={{ ...alertBase, status: "ditahan", holdReason: copy.alertHeld }} current={0.0123} onDelete={noop} onRearm={noop} />
-          <AlertItem rule={{ ...alertBase, status: "terpicu", hit: { from: 0.0123, to: 0.021, at: T, source: "Contoh" } }} current={0.021} onDelete={noop} onRearm={noop} />
+          <AlertItem rule={{ ...alertBase, status: "terpicu", hit: { from: 0.0123, to: 0.021, at: T, source: "Sample" } }} current={0.021} onDelete={noop} onRearm={noop} />
         </ul>
       </Block>
 
-      <Block title="Dialog, toast, dan keadaan kosong">
+      <Block title="Dialog, toast and empty state">
         <div className="sg-grid">
-          <Button onClick={() => setOpen(true)}>Buka dialog</Button>
+          <Button onClick={() => setOpen(true)}>Open dialog</Button>
         </div>
-        <ToastItem title="Alert tersimpan" body={`AAA. ${copy.alertScope}`} onClose={noop} />
-        <EmptyState title="Belum ada alert" action={<Button variant="primary">Pasang alert</Button>}>
-          Satu kalimat yang menjelaskan mengapa kosong dan langkah berikutnya.
+        <ToastItem title="Alert saved" body={`AAA. ${copy.alertScope}`} onClose={noop} />
+        <EmptyState title="No alerts yet" action={<Button variant="primary">Set an alert</Button>}>
+          One sentence on why this is empty and what to do next.
         </EmptyState>
-        <Dialog open={open} title="Hapus alert ini?" onClose={() => setOpen(false)}>
-          <p>Contoh dialog. Esc menutup, dan fokus kembali ke tombol pemicu.</p>
+        <Dialog open={open} title="Delete this alert?" onClose={() => setOpen(false)}>
+          <p>Sample dialog. Esc closes it, and focus returns to the button that opened it.</p>
           <div className="dialog-actions">
-            <Button onClick={() => setOpen(false)}>Batal</Button>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
             <Button variant="danger" onClick={() => setOpen(false)}>
-              Hapus alert
+              Delete alert
             </Button>
           </div>
         </Dialog>

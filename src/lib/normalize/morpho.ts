@@ -38,8 +38,8 @@ export function normalizeMorphoMarket(
   const feePct = state ? toDecimal(state.fee_wad, 18) * 100 : null;
 
   const notices: string[] = [];
-  if (!state || !apy) notices.push("Sebagian data pasar ini gagal diambil dari Morpho.");
-  if (pair.inconsistent) notices.push("Rata-rata borrow rate dari Morpho lebih kecil dari supply rate, jadi tidak ditampilkan.");
+  if (!state || !apy) notices.push("Some data for this market could not be fetched from Morpho.");
+  if (pair.inconsistent) notices.push("Morpho's average borrow rate is lower than the supply rate, so it is not shown.");
 
   return {
     id: `morpho:4663:${market.market_id}`,
@@ -47,7 +47,7 @@ export function normalizeMorphoMarket(
     kind: "S3",
     symbol: token.symbol,
     name: token.name,
-    variant: `LLTV ${(toDecimal(market.lltv_wad, 18) * 100).toLocaleString("id-ID")}%, ${shortId(market.market_id)}`,
+    variant: `LLTV ${(toDecimal(market.lltv_wad, 18) * 100).toLocaleString("en-US")}%, ${shortId(market.market_id)}`,
     amountUnit: "USDG",
     baseRate: pair.supply,
     rewardRate: null,
@@ -66,22 +66,22 @@ export function normalizeMorphoMarket(
     withdrawableTokens: null,
     rewardToken: null,
     rewardStale: false,
-    liquidityNote: "USDG yang belum dipinjam di pasar ini. Morpho bisa menampilkan angka lebih besar karena menghitung likuiditas dari pasar lain.",
+    liquidityNote: "USDG not on loan in this market. Morpho may show a larger number because it counts liquidity from other markets.",
     sourceReadAt,
     fetchedAt,
     meta: {
-      baseRate: { origin: "sumber", note: "Supply APY rata-rata 6 jam, tidak termasuk reward." },
+      baseRate: { origin: "sumber", note: "6-hour average supply APY, excludes rewards." },
       netRate: {
         origin: "sumber",
-        note: `Sama dengan basis: APY Morpho dihitung dari nilai share, jadi sudah setelah fee pasar${feePct === null ? "" : ` (${feePct.toLocaleString("id-ID")}%)`}.`,
+        note: `Same as the base rate: Morpho derives APY from share value, so the market fee is already deducted${feePct === null ? "" : ` (${feePct.toLocaleString("en-US")}%)`}.`,
       },
-      rewardRate: { origin: "sumber", note: "Morpho menyatakan APY ini tidak termasuk reward dan tidak memberi angka reward per pasar." },
-      borrowRate: { origin: "sumber", note: "Borrow APY rata-rata 6 jam." },
-      utilization: { origin: "hitung", note: "USDG dipinjam / USDG dipasok." },
+      rewardRate: { origin: "sumber", note: "Morpho states that this APY excludes rewards and gives no reward figure per market." },
+      borrowRate: { origin: "sumber", note: "6-hour average borrow APY." },
+      utilization: { origin: "hitung", note: "USDG borrowed / USDG supplied." },
       supplied: { origin: "sumber" },
-      sizeUsd: { origin: "sumber", note: "Dalam USDG." },
+      sizeUsd: { origin: "sumber", note: "In USDG." },
       borrowed: { origin: "sumber" },
-      withdrawable: { origin: "hitung", note: "USDG dipasok dikurangi USDG dipinjam." },
+      withdrawable: { origin: "hitung", note: "USDG supplied minus USDG borrowed." },
       lltv: { origin: "sumber" },
     },
     links: {
@@ -107,7 +107,7 @@ export function normalizeSteakUsdg(
     kind: "S4",
     symbol: "USDG",
     name: "Steakhouse USDG (steakUSDG)",
-    variant: "Vault USDG terkurasi. Alokasi tidak terbatas pada Stock Token.",
+    variant: "Curated USDG vault. Allocation is not limited to Stock Tokens.",
     amountUnit: "USDG",
     baseRate: apy !== null && apy < 0 ? null : apy,
     rewardRate: null,
@@ -126,14 +126,14 @@ export function normalizeSteakUsdg(
     withdrawableTokens: null,
     rewardToken: null,
     rewardStale: false,
-    liquidityNote: "Aset yang bisa ditarik saat data dibaca, menurut Morpho.",
+    liquidityNote: "Assets withdrawable when the data was read, according to Morpho.",
     sourceReadAt,
     fetchedAt,
     meta: {
-      baseRate: { origin: "sumber", note: "APY 6 jam setelah fee, tidak termasuk reward." },
-      netRate: { origin: "sumber", note: "Morpho menyatakan APY vault sudah setelah fee." },
+      baseRate: { origin: "sumber", note: "6-hour APY after fees, excludes rewards." },
+      netRate: { origin: "sumber", note: "Morpho states that vault APY is already after fees." },
       supplied: { origin: "sumber" },
-      sizeUsd: { origin: "sumber", note: "Dalam USDG." },
+      sizeUsd: { origin: "sumber", note: "In USDG." },
       withdrawable: { origin: "sumber" },
     },
     links: {
@@ -141,6 +141,6 @@ export function normalizeSteakUsdg(
       protocolName: "Morpho",
       explorer: `${EXPLORER_URL}/address/${STEAK_USDG}`,
     },
-    notices: ["Vault USDG terkurasi. Alokasi tidak terbatas pada Stock Token."],
+    notices: ["Curated USDG vault. Allocation is not limited to Stock Tokens."],
   };
 }

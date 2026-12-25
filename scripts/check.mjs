@@ -31,10 +31,10 @@ const checks = {
   },
   /** Kata yang menjanjikan, memeringkat, atau mengajak menyetor. */
   copy() {
-    const words = ["terbaik", "best", "rekomendasi", "recommended", "aman", "safe", "tanpa risiko", "dijamin", "guaranteed", "pasti", "passive income", "cuan", "apy tertinggi", "tertinggi", "highest", "earn now", "setor sekarang", "deposit sekarang", "mulai menabung", "teraudit", "legit"];
+    const words = ["terbaik", "top pick", "best", "rekomendasi", "recommended", "aman", "safe", "tanpa risiko", "dijamin", "guaranteed", "pasti", "passive income", "cuan", "apy tertinggi", "tertinggi", "highest", "earn now", "setor sekarang", "deposit sekarang", "mulai menabung", "teraudit", "legit", "audited", "risk-free", "deposit now", "start earning", "recommendation"];
     const res = words.map((w) => new RegExp(`(?<![\\w-])${w}(?![\\w-])`, "i"));
     const files = [...code().filter((f) => !f.endsWith(".css")), ...walk("public", /\.(js|svg)$/)];
-    scan(files, res, (line) => /tidak dijamin|bukan rekomendasi|belum pasti/i.test(line));
+    scan(files, res, (line) => /not guaranteed|no outside firm has audited|Not a recommendation|tidak dijamin/i.test(line));
   },
   /** Warna, ukuran, dan durasi liar di luar tokens.css. */
   tokens() {
@@ -64,7 +64,7 @@ const checks = {
         else if (hash && !readFileSync(file, "utf8").includes(`id="${hash}"`)) bad.push(`${relative(root, p)}: jangkar ${href} tidak ada`);
       }
     }
-    for (const r of ["token", "stake", "airdrop", "earn", "deposit"]) if (existsSync(join(root, "out", `${r}.html`))) bad.push(`rute terlarang /${r}`);
+    for (const r of ["pasar", "token", "stake", "airdrop", "earn", "deposit"]) if (existsSync(join(root, "out", `${r}.html`))) bad.push(`rute terlarang /${r}`);
   },
   /** Nama variabel rahasia dan host berkunci tidak boleh ada di bundel klien. */
   secrets() {

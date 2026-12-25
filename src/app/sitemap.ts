@@ -4,5 +4,5 @@ import { origin } from "@config/brand";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/bandingkan", "/alert", "/metodologi", "/risiko"].map((p) => ({ url: `${origin}${p}` }));
+  return ["/", "/compare", "/alerts", "/methodology", "/risk"].map((p) => ({ url: `${origin}${p}` }));
 }

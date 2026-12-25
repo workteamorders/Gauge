@@ -3,32 +3,32 @@ import { copy } from "@/lib/copy";
 import { duration, money, percent, percentFull, quantity } from "@/lib/format";
 import type { NormalizedRow, NumericField, Origin } from "@/lib/types";
 
-export const originLabel: Record<Origin, string> = { sumber: "dari sumber", hitung: `dihitung ${brand.name}` };
-/** "Dari sumber. Catatan." untuk awal kalimat. */
+export const originLabel: Record<Origin, string> = { sumber: "from source", hitung: `calculated by ${brand.name}` };
+/** "From source. Note." untuk awal kalimat. */
 export function originSentence(row: NormalizedRow, field: NumericField): string {
   const m = row.meta[field];
   if (!m) return "";
   const o = originLabel[m.origin];
   return `${o[0]?.toUpperCase()}${o.slice(1)}. ${m.note ?? ""}`.trim();
 }
-const mark: Record<Origin, string> = { sumber: "s", hitung: "h" };
+const mark: Record<Origin, string> = { sumber: "s", hitung: "c" };
 
 export const fieldLabel: Record<NumericField, string> = {
-  baseRate: "Basis",
+  baseRate: "Base rate",
   rewardRate: "Reward",
-  netRate: "Setelah fee",
-  borrowRate: "Biaya pinjam",
-  utilization: "Utilisasi",
-  supplied: "Total dipasok",
-  borrowed: "Total dipinjam",
-  withdrawable: "Likuiditas withdraw",
-  sizeUsd: "Ukuran pasar",
-  feedAgeSeconds: "Umur harga",
-  priceUsd: "Harga referensi",
+  netRate: "After fees",
+  borrowRate: "Borrow rate",
+  utilization: "Utilization",
+  supplied: "Total supplied",
+  borrowed: "Total borrowed",
+  withdrawable: "Withdrawable",
+  sizeUsd: "Market size",
+  feedAgeSeconds: "Price age",
+  priceUsd: "Reference price",
   lltv: "LLTV",
-  suppliedTokens: "Saham dipasok",
-  borrowedTokens: "Saham dipinjam",
-  withdrawableTokens: "Saham bebas ditarik",
+  suppliedTokens: "Shares supplied",
+  borrowedTokens: "Shares borrowed",
+  withdrawableTokens: "Shares free to withdraw",
 };
 
 const rates = new Set<NumericField>(["baseRate", "rewardRate", "netRate", "borrowRate", "utilization", "lltv"]);
@@ -72,7 +72,7 @@ export function Figure({ row, field, size = "table", changed = false, full = fal
         {origin && <sup aria-hidden="true">{mark[origin]}</sup>}
       </span>
       {origin === "hitung" && <span className="sr"> ({originLabel.hitung})</span>}
-      {field === "rewardRate" && row.rewardStale && <span className="fig-stale">Data basi</span>}
+      {field === "rewardRate" && row.rewardStale && <span className="fig-stale">Stale</span>}
     </span>
   );
 }
@@ -84,7 +84,7 @@ export function MarkKey() {
         <i>s</i> {originLabel.sumber}
       </span>
       <span>
-        <i>h</i> {originLabel.hitung}, rumus di Metodologi
+        <i>c</i> {originLabel.hitung}, formulas in Methodology
       </span>
     </p>
   );

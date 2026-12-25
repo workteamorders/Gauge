@@ -1,0 +1,480 @@
+/*
+ * Lampu dan gerak kursor.
+ * Aturan: hanya transform dan opacity yang bergerak, tidak ada yang berulang, dan setiap gerak
+ * menerangkan bendanya (jam berputar, lonceng berayun, panah menuju arahnya). Warna lampu hanya
+ * berarti "bisa ditarik"; cahaya selain itu memakai krem atau putih.
+ */
+
+/* ---------- Bentuk dasar lampu ---------- */
+.lamp {
+  display: block;
+  position: relative;
+  height: 3px;
+  margin-top: var(--s-3);
+  background: var(--lamp-off);
+  transition: transform var(--d-2) var(--ease-out);
+}
+.lit {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--lamp);
+  transform-origin: left;
+}
+.lit.full {
+  width: 100%;
+}
+.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 14px 1px var(--lamp-glow);
+  opacity: 0.7;
+  transition: opacity var(--d-2) var(--ease-out);
+}
+.lit i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.lit i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--clear), var(--sheen), var(--clear));
+  transform: translateX(-101%);
+}
+.size-row .pct {
+  font-size: var(--t-0);
+  color: var(--text-muted);
+  align-self: center;
+}
+
+/* Lampu terbelah di halaman detail */
+.split {
+  display: grid;
+  margin-top: var(--s-3);
+}
+.split-bar {
+  display: flex;
+}
+.split-part {
+  flex: 0 0 auto;
+  padding-block: var(--s-3);
+}
+.split-dim {
+  flex: 1 1 0;
+}
+.split .lamp {
+  height: 10px;
+  margin: 0;
+}
+.split-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  font-size: var(--t-1);
+}
+.split-part,
+.split-labels span {
+  transition: opacity var(--d-2) var(--ease-out);
+}
+
+/* Garis navigasi: menyala dari kiri */
+.nav a,
+.footer nav a {
+  position: relative;
+}
+.nav a::after,
+.footer nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-3) var(--ease-out);
+}
+.footer nav a::after {
+  bottom: 10px;
+  height: 1px;
+}
+.nav a[aria-current="page"]::after {
+  transform: none;
+}
+.footer nav a {
+  text-decoration: underline;
+  text-decoration-color: var(--control-border);
+}
+
+.mark-off {
+  stroke: var(--rule-strong);
+  stroke-width: 3;
+}
+.mark-on {
+  stroke: var(--lamp);
+  stroke-width: 3;
+  transform-origin: 2px 0;
+}
+
+/* Panah petunjuk urutan: di luar aliran supaya judul kolom tidak bergeser */
+.sort {
+  position: relative;
+}
+.sort .hint {
+  position: absolute;
+  left: calc(100% + var(--s-1));
+  opacity: 0;
+  transition: opacity var(--d-2) var(--ease-out);
+}
+.r .sort .hint {
+  left: auto;
+  right: calc(100% + var(--s-1));
+}
+
+/* Catatan pinggir: cahaya di garis tepi menunjuk catatan untuk angka yang sedang ditunjuk */
+.note-list > div {
+  position: relative;
+}
+.margin-note .note-list > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(var(--s-4) * -1 - 2px);
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform var(--d-2) var(--ease-out);
+}
+.note-list > [data-lit]::before {
+  transform: none;
+}
+.note-list > [data-lit] dd {
+  color: var(--text);
+}
+.market-row [data-f] .n {
+  position: relative;
+}
+.market-row [data-f] .n::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--d-2) var(--ease-out);
+}
+
+/* Tombol: cahaya menyebar dari titik kursor masuk */
+.btn:not(.btn-ghost) {
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn:not(.btn-ghost)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  background: radial-gradient(closest-side, var(--button-light), var(--clear));
+  opacity: 0;
+  transform: scale(0.1);
+  transition:
+    transform var(--d-4) var(--ease-out),
+    opacity var(--d-3) var(--ease-out);
+  pointer-events: none;
+}
+.btn-primary {
+  --button-light: var(--sheen);
+}
+
+/* Grafik */
+.beam {
+  opacity: 0;
+  transition:
+    transform var(--d-1) var(--ease-out),
+    opacity var(--d-2) var(--ease-out);
+}
+.beam[data-on="true"] {
+  opacity: 1;
+}
+.beam circle {
+  transition: transform var(--d-1) var(--ease-out);
+}
+.chart-svg .l1-glow {
+  stroke-width: 9;
+  opacity: 0;
+  transition: opacity var(--d-3) var(--ease-out);
+}
+
+/* Angka besar: garis pendek menyala di atas angka yang ditunjuk */
+.rates > div,
+.figures > div {
+  position: relative;
+}
+.rates > div::before,
+.figures > div::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-3) var(--ease-out);
+}
+
+.ico,
+.compare tbody th,
+.back,
+.check input,
+.radio input,
+.field > label {
+  transition: transform var(--d-2) var(--ease-out);
+}
+
+/* ---------- Cahaya yang mengikuti kursor ---------- */
+.pool {
+  position: fixed;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.pool i {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  opacity: 0;
+  transition:
+    transform var(--d-3) var(--ease-out),
+    opacity var(--d-3) var(--ease-out);
+}
+.pool-neutral {
+  background: radial-gradient(closest-side, var(--neutral-pool), var(--clear));
+}
+.pool-warm {
+  background: radial-gradient(closest-side, var(--lamp-pool), var(--clear));
+}
+.pool[data-kind="page"] .pool-neutral,
+.pool[data-kind="text"] .pool-neutral {
+  opacity: 1;
+}
+.pool[data-kind="text"] .pool-neutral {
+  transform: scale(1.3, 0.7);
+}
+.pool[data-kind="control"] .pool-neutral {
+  opacity: 1;
+  transform: scale(0.4);
+}
+.pool[data-kind="chart"] .pool-neutral {
+  opacity: 1;
+  transform: scale(0.5, 1.4);
+}
+.pool[data-kind="lamp"] .pool-warm {
+  opacity: 1;
+  transform: scale(1.6, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pool {
+    display: none;
+  }
+}
+
+/* ---------- Lampu dinyalakan saat baris muncul ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .lit {
+    animation: ignite var(--d-4) var(--ease-out) backwards;
+  }
+  .group-row + .child + .child .lit {
+    animation-delay: 80ms;
+  }
+  .group-row + .child + .child + .child .lit {
+    animation-delay: 160ms;
+  }
+  .group-row + .child + .child + .child + .child .lit {
+    animation-delay: 240ms;
+  }
+}
+
+/* ---------- Tanggapan kursor ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:is(:hover, :focus-visible)::after,
+  .footer nav a:is(:hover, :focus-visible)::after,
+  .rates > div:hover::before,
+  .figures > div:hover::before,
+  .market-row [data-f]:hover .n::after {
+    transform: none;
+  }
+  .sort:is(:hover, :focus-visible) .hint {
+    opacity: 1;
+  }
+  .split:has(.on-lit:hover) .on-dim,
+  .split:has(.on-dim:hover) .on-lit {
+    opacity: 0.35;
+  }
+  .split:has(.on-lit:hover) .lit::after,
+  :is(.group-row, .market-row):is(:hover, :has(:focus-visible)) .lit::after {
+    opacity: 1;
+  }
+  .chart-svg:is(:hover, :focus-visible) .l1-glow {
+    opacity: 0.16;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:not(.btn-ghost, :disabled, [aria-disabled="true"]):is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Baris: lampu menebal, kilau berjalan hanya di bagian yang menyala */
+  :is(.group-row, .market-row):is(:hover, :has(:focus-visible)) .lamp {
+    transform: scaleY(1.7);
+  }
+  :is(.group-row, .market-row):is(:hover, :has(:focus-visible)) .lit i::before,
+  .split:has(.on-lit:hover) .lit i::before {
+    animation: glint var(--d-glint) ease-in-out;
+  }
+  .group-row:is(:hover, :has(:focus-visible)) .ico-chevron {
+    transform: translateX(4px);
+  }
+  .group-row[data-open="true"]:is(:hover, :has(:focus-visible)) .ico-chevron {
+    transform: translateY(-3px) rotate(90deg);
+  }
+
+  /* Merek: tiga garis menyala satu per satu */
+  .brand:is(:hover, :focus-visible) .mark-on {
+    animation: ignite var(--d-3) var(--ease-out) backwards;
+  }
+  .brand:is(:hover, :focus-visible) .m2 {
+    animation-delay: 120ms;
+  }
+  .brand:is(:hover, :focus-visible) .m3 {
+    animation-delay: 240ms;
+  }
+
+  /* Ikon bergerak menurut artinya */
+  :is(a, button):is(:hover, :focus-visible) > .ico-out {
+    transform: translate(2px, -2px);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-back {
+    transform: translateX(-4px);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-close {
+    transform: rotate(90deg);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-up {
+    transform: translateY(-2px);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-down {
+    transform: translateY(2px);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-refresh {
+    animation: turn var(--d-4) var(--ease-out);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-bell {
+    transform-origin: 50% 10%;
+    animation: swing var(--d-4) ease-in-out;
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-menu {
+    transform-origin: left;
+    animation: ignite var(--d-3) var(--ease-out);
+  }
+  :is(a, button):is(:hover, :focus-visible) > .ico-sort {
+    animation: flip var(--d-3) var(--ease-out);
+  }
+
+  /* Status: segar berdenyut, usang berputar seperti jarum jam, gagal bergetar, nonaktif gagal menyala */
+  :is(.status, .notice, .source):hover .ico-ok {
+    animation: beat var(--d-3) var(--ease-out);
+  }
+  :is(.status, .notice, .source):hover .ico-stale {
+    animation: turn var(--d-4) ease-in-out;
+  }
+  :is(.status, .notice, .source):hover .ico-error {
+    animation: shake var(--d-3) ease-in-out;
+  }
+  .status[data-s="disabled"]:hover .ico,
+  .off tr:hover .sym {
+    animation: flicker var(--d-4) linear;
+  }
+
+  .compare tbody tr:hover th {
+    transform: translateX(6px);
+  }
+  :is(.check, .radio):hover input:not(:disabled) {
+    transform: scale(1.2);
+  }
+  .field:has(.control:is(:hover, :focus-visible)) > label {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ignite {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0);
+  }
+}
+@keyframes glint {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flip {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes swing {
+  25% {
+    transform: rotate(16deg);
+  }
+  60% {
+    transform: rotate(-11deg);
+  }
+  85% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.3);
+  }
+}
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.6;
+  }
+}

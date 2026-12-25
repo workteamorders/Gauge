@@ -5,38 +5,76 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { brand } from "@config/brand";
 import { copy } from "@/lib/copy";
-import { dateTimeWita, percent } from "@/lib/format";
+import { dateTimeWita, money, percent } from "@/lib/format";
 import { annualisedAll, annualisedFromShare } from "@/lib/history";
 import type { HistorySeries, NormalizedRow, NumericField } from "@/lib/types";
 import { kindLabel } from "@/lib/view";
+import { buttonClass } from "./button-class";
 import { HistoryChart } from "./chart";
 import { useData, useHistory } from "./data";
-import { fieldLabel, Figure, originLabel, originSentence } from "./figure";
+import { fieldLabel, Figure, MarkKey, originLabel, originSentence } from "./figure";
 import { Icon } from "./icons";
+import { LampSplit, shareOf } from "./lamp";
 import { sourceSentence } from "./source-status";
-import { buttonClass } from "./button-class";
 import { Button, EmptyState, Notice, OutLink, StatusBadge } from "./ui";
 
-const shareFormat = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+const shareFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 6, maximumFractionDigits: 6 });
 
-function Big({ row, fields, size }: { row: NormalizedRow; fields: NumericField[]; size: "big" | "mid" }) {
+/** Basis lebih dulu, reward dan setelah fee di bawahnya. Tidak pernah dijumlahkan. */
+function Rates({ row }: { row: NormalizedRow }) {
   const { changed } = useData();
+  const item = (f: NumericField, size: "big" | "mid") => (
+    <div>
+      <dt>{fieldLabel[f]}{f === "baseRate" ? " per year" : ""}</dt>
+      <dd>
+        <Figure row={row} field={f} size={size} changed={changed.has(`${row.id}:${f}`)} />
+        {row.meta[f] && (row[f] !== null || f === "rewardRate") && <span className="why">{row[f] !== null ? originSentence(row, f) : row.meta[f].note}</span>}
+      </dd>
+    </div>
+  );
   return (
-    <dl className="figures">
-      {fields.map((f) => (
-        <div key={f}>
-          <dt>{fieldLabel[f]}</dt>
-          <dd>
-            <Figure row={row} field={f} size={size} changed={changed.has(`${row.id}:${f}`)} />
-            {row.meta[f] && (row[f] !== null || f === "rewardRate") && (
-              <span className="why">
-                {row[f] !== null ? originSentence(row, f) : row.meta[f].note}
-              </span>
-            )}
-          </dd>
-        </div>
-      ))}
+    <dl className="rates">
+      {item("baseRate", "big")}
+      {item("netRate", "mid")}
+      {item("rewardRate", "mid")}
     </dl>
+  );
+}
+
+/** Satu kalimat yang menjawab "bisa ditarik berapa", hanya bila kedua angkanya ada. */
+function Exit({ row }: { row: NormalizedRow }) {
+  const { sizeUsd: size, withdrawable: free, amountUnit: unit } = row;
+  const share = shareOf(free, size);
+  return (
+    <div className="exit">
+      <h2>How much can leave right now</h2>
+      {share !== null ? (
+        <>
+          <p className="lead">
+            Of {money(size, unit)} supplied, <b>{money(free, unit)} is withdrawable</b> as of this reading.
+          </p>
+          <LampSplit
+            share={share}
+            lit={`Withdrawable ${percent(share)}`}
+            dim={`${row.kind === "S2" ? "Not ready to withdraw" : "On loan"} ${percent(1 - share)}`}
+          />
+        </>
+      ) : (
+        <dl>
+          {(["sizeUsd", "withdrawable"] as const).map((f) => (
+            <div key={f}>
+              <dt>{fieldLabel[f]}</dt>
+              <dd>
+                <Figure row={row} field={f} size="mid" />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="small muted">
+        {row.liquidityNote} {copy.liquidity}
+      </p>
+    </div>
   );
 }
 
@@ -44,9 +82,9 @@ function ShareStats({ s }: { s: HistorySeries }) {
   const days = s.points.flatMap((p) => (p.second === null ? [] : [{ t: p.t, cash: p.second }]));
   const all = annualisedAll(days);
   const items: [string, number | null][] = [
-    ["Rata-rata 7 hari", annualisedFromShare(days, 7)],
-    ["Rata-rata 30 hari", annualisedFromShare(days, 30)],
-    [`Seluruh rentang, ${all.spanDays} hari`, all.value],
+    ["7-day average", annualisedFromShare(days, 7)],
+    ["30-day average", annualisedFromShare(days, 30)],
+    [`Full range, ${all.spanDays} days`, all.value],
   ];
   return (
     <dl className="figures">
@@ -55,7 +93,7 @@ function ShareStats({ s }: { s: HistorySeries }) {
           <dt>{l}</dt>
           <dd>
             <span className="fig fig-mid">{v === null ? <span className="fig-missing">{copy.missing}</span> : <span className="n">{percent(v)}</span>}</span>
-            <span className="why">per tahun, {originLabel.hitung}</span>
+            <span className="why">per year, {originLabel.hitung}</span>
           </dd>
         </div>
       ))}
@@ -68,15 +106,15 @@ function History({ row }: { row: NormalizedRow }) {
   if (h.state === "memuat")
     return (
       <p role="status" className="muted">
-        Memuat riwayat…
+        Loading history…
       </p>
     );
   if (h.state === "galat")
     return (
       <Notice status="error">
-        <p>Riwayat tidak bisa diambil sekarang. Angka lain di halaman ini tidak terpengaruh.</p>
+        <p>History cannot be fetched right now. The other numbers on this page are not affected.</p>
         <Button size="sm" onClick={h.retry}>
-          Coba lagi
+          Try again
         </Button>
       </Notice>
     );
@@ -86,23 +124,22 @@ function History({ row }: { row: NormalizedRow }) {
   if (!s || values.length < 2) return <p>{copy.historyMissing}</p>;
   const lo = percent(Math.min(...values));
   const hi = percent(Math.max(...values));
-  const same = lo === hi;
   const share = s.method === "borro-share";
   return (
     <>
       {s.status === "stale" && s.sourceReadAt !== null && <Notice status="stale">{copy.stale(s.sourceReadAt)}</Notice>}
       {share && <ShareStats s={s} />}
       <HistoryChart
-        title={`${share ? "Rata-rata 7 hari" : "Supply rate"} ${same ? `tetap di ${lo}` : `bergerak antara ${lo} dan ${hi}`} per tahun selama ${values.length} hari`}
+        title={`${share ? "The 7-day average" : "Supply rate"} ${lo === hi ? `held at ${lo}` : `moved between ${lo} and ${hi}`} per year over ${values.length} days`}
         method={
           share
-            ? `Dihitung ${brand.name} dari perubahan nilai share harian, bukan angka resmi Borro, tidak termasuk $BORRO.`
-            : "Dari Morpho: rata-rata bergulir harian yang jendelanya ditetapkan Morpho, tidak termasuk reward."
+            ? `Calculated by ${brand.name} from the change in daily share value. Not an official Borro figure, excludes $BORRO.`
+            : "From Morpho: a daily rolling average over a window set by Morpho, excludes rewards."
         }
         points={s.points}
-        label={share ? "Rata-rata 7 hari" : "Supply rate"}
+        label={share ? "7-day average" : "Supply rate"}
         {...(share
-          ? { raw: { label: "Nilai share", format: (p) => (p.second === null ? "Tidak tersedia" : shareFormat.format(p.second)) } }
+          ? { raw: { label: "Share value", format: (p) => (p.second === null ? "Not available" : shareFormat.format(p.second)) } }
           : { secondLabel: "Borrow rate" })}
       />
     </>
@@ -110,10 +147,10 @@ function History({ row }: { row: NormalizedRow }) {
 }
 
 const extras: Record<string, NumericField[]> = {
-  S1: ["supplied", "borrowed", "utilization", "borrowRate", "suppliedTokens", "borrowedTokens", "withdrawableTokens", "priceUsd"],
-  S2: ["supplied", "borrowed", "utilization"],
-  S3: ["supplied", "borrowed", "utilization", "borrowRate", "lltv"],
-  S4: ["supplied"],
+  S1: ["borrowed", "utilization", "borrowRate", "suppliedTokens", "borrowedTokens", "withdrawableTokens", "priceUsd"],
+  S2: ["borrowed", "utilization"],
+  S3: ["borrowed", "utilization", "borrowRate", "lltv"],
+  S4: [],
 };
 
 export function MarketDetail() {
@@ -129,7 +166,7 @@ export function MarketDetail() {
   const back = (
     <Link href="/" className="back">
       <Icon name="back" />
-      Semua pasar
+      All markets
     </Link>
   );
 
@@ -138,7 +175,7 @@ export function MarketDetail() {
     return (
       <div className="wrap page-head">
         {back}
-        <h1>{waiting ? "Detail pasar" : "Pasar tidak bisa ditampilkan"}</h1>
+        <h1>{waiting ? "Market detail" : "This market cannot be shown"}</h1>
         {waiting ? (
           <>
             <p role="status">{copy.loading}</p>
@@ -151,21 +188,21 @@ export function MarketDetail() {
           </>
         ) : source?.status === "error" || !snapshot ? (
           <Notice status="error">
-            <p>{copy.sourceError(source?.label ?? "server situs ini")} Tidak ada angka pengganti yang ditampilkan.</p>
+            <p>{copy.sourceError(source?.label ?? "this site's server")} No substitute numbers are shown.</p>
             <Button size="sm" onClick={refresh} busy={loading}>
-              Coba lagi
+              Try again
             </Button>
           </Notice>
         ) : (
           <EmptyState
-            title="Pasar ini tidak ada di daftar"
+            title="This market is not on the list"
             action={
               <Link href="/" className={buttonClass("primary")}>
-                Lihat semua pasar
+                See all markets
               </Link>
             }
           >
-            Tautan mungkin salah, atau sumber tidak lagi mencantumkan pasar ini.
+            The link may be wrong, or the source no longer lists this market.
           </EmptyState>
         )}
       </div>
@@ -174,83 +211,85 @@ export function MarketDetail() {
 
   return (
     <div className="wrap">
-      <div className="page-head">
-        {back}
-        <h1>{row.symbol}</h1>
-        <p>
-          {row.name}. {kindLabel[row.kind]}
-          {row.variant && <>. {row.variant}</>}
-        </p>
-        {source && source.status !== "ok" && <Notice status={source.status === "error" ? "error" : "stale"}>{sourceSentence(source)}</Notice>}
-      </div>
-      <div className="detail">
+      <div className="detail-head">
         <div>
-          <Big row={row} fields={["baseRate", "rewardRate", "netRate"]} size="big" />
-          <Big row={row} fields={["sizeUsd", "withdrawable", "feedAgeSeconds"]} size="mid" />
+          {back}
+          <h1>{row.symbol}</h1>
+          <p className="muted">
+            {row.name}. {kindLabel[row.kind]} on {row.links.protocolName}
+            {row.variant && <>. {row.variant}</>}
+          </p>
         </div>
-        <aside className="side" aria-label="Sumber dan tautan">
-          {source && <StatusBadge status={source.status} />}
-          {source && <p>{sourceSentence(source)}</p>}
-          <p>Diambil situs ini {dateTimeWita(row.fetchedAt)}.</p>
-          <p>{row.liquidityNote}</p>
+        <div className="actions">
+          <Link className={buttonClass("primary")} href={`/alerts?id=${encodeURIComponent(row.id)}`}>
+            <Icon name="bell" />
+            Set an alert
+          </Link>
+          <Link className={buttonClass()} href={`/compare?ids=${encodeURIComponent(row.id)}`}>
+            <Icon name="sort" />
+            Compare
+          </Link>
           <OutLink className={buttonClass()} href={row.links.protocol}>
             <Icon name="out" />
-            Buka di {row.links.protocolName}
+            Open on {row.links.protocolName}
           </OutLink>
-          <OutLink className={buttonClass()} href={row.links.explorer}>
-            <Icon name="out" />
-            Lihat kontrak di explorer
-          </OutLink>
-          <Link className={buttonClass()} href={`/alert?id=${encodeURIComponent(row.id)}`}>
-            <Icon name="bell" />
-            Pasang alert
-          </Link>
-          <Link className={buttonClass()} href={`/bandingkan?ids=${encodeURIComponent(row.id)}`}>
-            <Icon name="sort" />
-            Bandingkan pasar ini
-          </Link>
-        </aside>
-        <section className="section flush">
-          <h2>Riwayat</h2>
-          <History row={row} />
-        </section>
+        </div>
+      </div>
+      {source && source.status !== "ok" && <Notice status={source.status === "error" ? "error" : "stale"}>{sourceSentence(source)}</Notice>}
+
+      <div className="answer">
+        <Rates row={row} />
+        <div className="answer-main">
+          <Exit row={row} />
+          <section className="chart-box" aria-label="History">
+            <History row={row} />
+          </section>
+        </div>
+      </div>
+
+      <div className="provenance">
+        {source && <StatusBadge status={source.status} />}
+        {source && <span>{sourceSentence(source)}</span>}
+        <span>Fetched by this site {dateTimeWita(row.fetchedAt)}.</span>
+        <span>
+          Price age: <Figure row={row} field="feedAgeSeconds" />
+        </span>
+        <OutLink href={row.links.explorer}>View contract on explorer</OutLink>
       </div>
 
       <section className="section">
-        <h2>Semua angka pasar ini</h2>
+        <h2>Every number for this market</h2>
         {row.notices.map((n) => (
           <Notice key={n} status="info">
             {n}
           </Notice>
         ))}
+        <MarkKey />
         <table className="tbl plain collapse">
           <thead>
             <tr>
-              <th scope="col">Angka</th>
+              <th scope="col">Number</th>
               <th scope="col" className="r">
-                Nilai penuh
+                Full value
               </th>
-              <th scope="col">Asal dan metode</th>
+              <th scope="col">Origin and method</th>
             </tr>
           </thead>
           <tbody>
-            {(["baseRate", "rewardRate", "netRate", ...(extras[row.kind] ?? []), "withdrawable", "feedAgeSeconds"] as NumericField[]).map((f) => (
+            {(["baseRate", "rewardRate", "netRate", "sizeUsd", "withdrawable", ...(extras[row.kind] ?? []), "feedAgeSeconds"] as NumericField[]).map((f) => (
               <tr key={f}>
                 <th scope="row">{fieldLabel[f]}</th>
                 <td className="r">
                   <Figure row={row} field={f} full />
                 </td>
-                <td className="small muted">
-                  {row[f] === null ? (row.meta[f]?.note ?? "Sumber tidak memberi angka ini.") : originSentence(row, f)}
-                </td>
+                <td className="small muted">{row[f] === null ? (row.meta[f]?.note ?? "The source does not give this number.") : originSentence(row, f)}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <div className="prose small">
-          <p>{copy.reward}</p>
           <p>
-            {copy.liquidity} {copy.closedMarket}
+            {copy.reward} {copy.closedMarket}
           </p>
           <p>{copy.disclaimer}</p>
         </div>

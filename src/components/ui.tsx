@@ -87,7 +87,7 @@ export function SelectField({ label, help, error, className, children, ...rest }
   );
 }
 
-const statusText: Record<SourceStatus, string> = { ok: "Data segar", stale: "Data basi", error: "Tidak tersedia", disabled: "Nonaktif" };
+const statusText: Record<SourceStatus, string> = { ok: "Fresh", stale: "Stale", error: "Unavailable", disabled: "Inactive" };
 
 export function StatusBadge({ status }: { status: SourceStatus }) {
   return (
@@ -123,7 +123,7 @@ export function Dialog({ open, title, onClose, children, className }: { open: bo
         <>
           <div className="dialog-head">
             <h2 id={id}>{title}</h2>
-            <Button variant="ghost" icon="close" aria-label="Tutup" onClick={onClose} />
+            <Button variant="ghost" icon="close" aria-label="Close" onClick={onClose} />
           </div>
           {children}
         </>
@@ -150,7 +150,7 @@ export function OutLink({ href, children, className }: { href: string; children:
   return (
     <a href={href} className={className} target="_blank" rel="noopener noreferrer">
       {children}
-      <span className="sr"> (membuka tab baru)</span>
+      <span className="sr"> (opens a new tab)</span>
     </a>
   );
 }

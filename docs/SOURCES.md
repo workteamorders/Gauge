@@ -17,4 +17,4 @@ Setelah gagal, sumber dicoba lagi paling cepat 30 detik kemudian.
 Host yang diizinkan adalah konstanta di `config/sources.ts` dan diperiksa di `src/lib/server/upstream.ts`.
 Tidak pernah dipanggil: `/paid/*`, `/health/*`, `/player/*`, GraphQL Morpho.
 
-Menambah sumber (K4): alamat terverifikasi di rantai, skema zod, fixture bertanggal, uji gagal tertutup, dan penjelasan di `/metodologi`.
+Menambah sumber (K4): alamat terverifikasi di rantai, skema zod, fixture bertanggal, uji gagal tertutup, dan penjelasan di `/methodology`.

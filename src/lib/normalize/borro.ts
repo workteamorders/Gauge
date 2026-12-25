@@ -10,7 +10,7 @@ export interface RewardGate {
   stale: boolean;
 }
 
-const REWARD_NOTE = "Estimasi Borro untuk deposit 1.000 USD tanpa pengganda. Berubah mengikuti harga token reward dan deposit yang eligible.";
+const REWARD_NOTE = "Borro's estimate for a 1,000 USD deposit with no multiplier. Changes with the reward token price and eligible deposits.";
 
 export function normalizeBorro(
   m: BorroMarkets,
@@ -54,27 +54,27 @@ export function normalizeBorro(
       withdrawableTokens: s.lend.free_to_short,
       rewardToken: "$BORRO",
       rewardStale: gate.stale,
-      liquidityNote: "Saham yang sedang dipinjam baru bisa ditarik setelah posisi short ditutup.",
+      liquidityNote: "Shares out on loan can only be withdrawn after the short is closed.",
       sourceReadAt: m.read_at,
       fetchedAt,
       meta: {
-        baseRate: { origin: "sumber", note: "Angka Borro sudah dipotong performance fee 10%." },
+        baseRate: { origin: "sumber", note: "Borro's figure is already net of its 10% performance fee." },
         rewardRate: { origin: "sumber", note: REWARD_NOTE },
-        netRate: { origin: "sumber", note: "Sama dengan basis, karena angka Borro sudah setelah fee." },
-        borrowRate: { origin: "sumber", note: "Biaya pinjam per tahun yang dibayar pembuka short." },
+        netRate: { origin: "sumber", note: "Same as the base rate, because Borro's figure is already after fees." },
+        borrowRate: { origin: "sumber", note: "Yearly borrow cost paid by short sellers." },
         utilization: { origin: "sumber" },
-        supplied: { origin: "hitung", note: "Jumlah saham dipasok x harga referensi." },
-        sizeUsd: { origin: "hitung", note: "Jumlah saham dipasok x harga referensi." },
-        borrowed: { origin: "hitung", note: "Jumlah saham dipinjam x harga referensi." },
-        withdrawable: { origin: "hitung", note: "Saham yang bebas x harga referensi." },
+        supplied: { origin: "hitung", note: "Shares supplied x reference price." },
+        sizeUsd: { origin: "hitung", note: "Shares supplied x reference price." },
+        borrowed: { origin: "hitung", note: "Shares borrowed x reference price." },
+        withdrawable: { origin: "hitung", note: "Free shares x reference price." },
         feedAgeSeconds: { origin: "sumber" },
-        priceUsd: { origin: "sumber", note: "Feed Chainlink menurut Borro." },
+        priceUsd: { origin: "sumber", note: "Chainlink feed, as reported by Borro." },
         suppliedTokens: { origin: "sumber" },
         borrowedTokens: { origin: "sumber" },
         withdrawableTokens: { origin: "sumber" },
       },
       links: { protocol: BORRO, protocolName: "Borro", explorer: `${EXPLORER_URL}/address/${s.contracts.vault}` },
-      notices: s.paused ? ["Borro menandai pasar ini dijeda: posisi short baru dihentikan."] : [],
+      notices: s.paused ? ["Borro marks this market as paused: no new shorts."] : [],
     });
   }
 
@@ -84,7 +84,7 @@ export function normalizeBorro(
     sourceId: "borro",
     kind: "S2",
     symbol: "USDG",
-    name: "Vault USDG Borro (Borro Cash)",
+    name: "Borro USDG vault (Borro Cash)",
     variant: null,
     amountUnit: "USDG",
     baseRate: u.apr,
@@ -104,22 +104,22 @@ export function normalizeBorro(
     withdrawableTokens: null,
     rewardToken: "$BORRO",
     rewardStale: gate.stale,
-    liquidityNote: "Likuiditas siap tarik saat data dibaca. Menurut Borro, dana dibayar dari USDG yang diparkir di Steakhouse USDG.",
+    liquidityNote: "Ready to withdraw when the data was read. According to Borro, withdrawals are paid from USDG parked in Steakhouse USDG.",
     sourceReadAt: m.read_at,
     fetchedAt,
     meta: {
-      baseRate: { origin: "sumber", note: "Termasuk hasil USDG yang diparkir di Steakhouse USDG. Sumber tidak menyatakan apakah sudah setelah fee." },
+      baseRate: { origin: "sumber", note: "Includes returns on USDG parked in Steakhouse USDG. The source does not say whether fees are already deducted." },
       rewardRate: { origin: "sumber", note: REWARD_NOTE },
-      netRate: { origin: "hitung", note: "Perubahan nilai share harian selama 7 hari terakhir, disetahunkan. Bukan angka resmi Borro, tidak termasuk $BORRO." },
-      utilization: { origin: "hitung", note: "USDG dipinjam / total USDG." },
+      netRate: { origin: "hitung", note: "Change in daily share value over the last 7 days, annualised. Not an official Borro figure, excludes $BORRO." },
+      utilization: { origin: "hitung", note: "USDG borrowed / total USDG." },
       supplied: { origin: "sumber" },
       borrowed: { origin: "sumber" },
       withdrawable: { origin: "sumber" },
-      sizeUsd: { origin: "sumber", note: "Dalam USDG." },
+      sizeUsd: { origin: "sumber", note: "In USDG." },
     },
     links: { protocol: BORRO, protocolName: "Borro", explorer: `${EXPLORER_URL}/address/${m.usdg.vault}` },
     notices: [
-      "Menurut Borro, vault ini juga bisa meminjamkan ke pasar kredit agen AI (Agent Credit Lines). Kerugian di pasar itu ditanggung semua pemasok USDG.",
+      "According to Borro, this vault can also lend to AI agent credit markets (Agent Credit Lines). Losses there fall on every USDG supplier.",
     ],
   });
   return { rows, excluded };

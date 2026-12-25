@@ -22,7 +22,7 @@ pnpm start:contoh   # http://localhost:4173, data CONTOH dari fixture 24 Des 202
 ```bash
 pnpm check          # tipe, uji unit, semua penjaga, build, tautan, rahasia
 pnpm exec playwright install chromium
-pnpm test:e2e       # 25 uji alur, aksesibilitas, dan jaringan
+pnpm test:e2e       # 31 uji alur, aksesibilitas, dan jaringan
 pnpm verify:tokens  # cocokkan config/tokens.ts dengan registry resmi dan rantai
 ```
 

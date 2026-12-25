@@ -1,11 +1,11 @@
 /** Satu-satunya tempat nama produk, domain, dan tagline ditulis. Diperiksa oleh `pnpm brand:check`. */
 export const brand = {
   name: "Gauge",
-  tagline: "Buku data pasar Stock Token di Robinhood Chain",
+  tagline: "The data book of Stock Token markets on Robinhood Chain",
   /** Placeholder. Pemilik mengganti setelah nama dan domain diperiksa (K6). */
   domain: "gauge.example",
   description:
-    "Rate, ukuran pasar, dan likuiditas withdraw pasar Stock Token di Robinhood Chain. Hanya data: sumber, waktu, dan metode tertulis di setiap angka.",
+    "Rates, market size and withdrawable liquidity of Stock Token markets on Robinhood Chain. Data only: every number shows its source, time and method.",
   storagePrefix: "gauge",
 } as const;
 

@@ -34,20 +34,42 @@ Cara baca: data dibaca lewat browser atau pengambil halaman pada 24 Desember 202
 | Keputusan | Alasan |
 |---|---|
 | Titik berhenti 1 sampai 3 dilewati | Pemilik menulis "buat semuanya sekaligus". |
-| Arah visual 1, Buku Statistik | Rekomendasi Langkah 0. Pemilik tidak menyebut pilihan lain. |
+| Arah visual 1, Buku Statistik | Rekomendasi Langkah 0. Diganti tema Cahaya, lihat di bawah. |
 | Folder `/Users/aldy/Project/Gauge` | Folder itu yang dihubungkan pemilik. Afterbell dan theorem tidak dibaca. |
 | S3 aktif, S4 mati | S4 meminta persetujuan terpisah. Kode S4 ada dan diuji, sakelarnya `features.steakUsdg`. |
 | TTL Morpho 300 detik, bukan 60 | Satu pembaruan butuh sekitar 38 panggilan. 60 detik berarti sekitar 380 panggilan per 10 menit, terlalu dekat ke 834. |
-| Riwayat lewat `/api/snapshot?bagian=riwayat` | Batas 50 subrequest per permintaan. Parameternya enum tertutup dan tidak membentuk URL. |
+| Riwayat lewat `/api/snapshot?part=history` | Batas 50 subrequest per permintaan. Parameternya enum tertutup dan tidak membentuk URL. |
 | Umur Morpho dari waktu blok, bukan selisih blok | `eth_getBlockByNumber` memberi waktu persis, jadi konversi blok ke detik tidak perlu. Cadangannya waktu blok dari Morpho. |
 | viem hanya di `verify:tokens` | Fetcher hanya butuh satu panggilan RPC, dan CPU tingkat gratis 10 ms. |
 | Setelah fee untuk vault USDG = 7 hari terakhir | Satu-satunya angka setelah fee yang bisa dihitung. Berlabel dihitung, bukan resmi. |
-| Angka memakai Source Serif 4 | Angka Libre Franklin tidak selebar satu sama lain dan tidak punya fitur tabular. |
+| Angka memakai Newsreader, teks memakai Figtree | Semua angka Newsreader sama lebar, jadi kolom tetap rata. |
 | Mesin pencari ditolak secara bawaan | Sejalan dengan K2 dan K3. Dibuka dengan `GAUGE_INDEKS=1`. |
 | Saringan "Ukuran minimum" ditambahkan | Banyak pasar berisi kurang dari 1 USD. |
 | "Data basi" juga dipakai bila pembaruan gagal | Mengikuti Bagian 0: salinan lama dikirim sebagai stale. |
 
 Tidak ada teks di sumber pihak ketiga yang mencoba memberi perintah.
+
+## Perubahan 25 Desember 2026, atas permintaan pemilik
+
+| Keputusan | Catatan |
+|---|---|
+| Antarmuka berbahasa Inggris | Menggantikan "Bahasa antarmuka: Indonesia" di Bagian 0. Teks tetap brief diterjemahkan kata demi kata di `COPY.md` dan diuji. Angka berformat en-US. Waktu tetap WITA. Dokumen internal tetap Indonesia. |
+| Rute diganti | `/market`, `/compare`, `/alerts`, `/methodology`, `/risk`. Situs belum rilis, jadi tidak ada pengalihan dari alamat lama. |
+| Satu baris per saham | Rate tampil sebagai rentang, ukuran memakai pasar terbesar. Nilai kosong tidak ikut rentang dan tidak dianggap nol. |
+| Urutan selain simbol melepas kelompok | Rentang tidak bisa diurutkan dengan jujur, jadi tiap pasar mendapat baris sendiri. |
+| Kolom Umur harga pindah ke detail dan catatan | Menyimpang dari Bagian 0, disetujui pemilik. |
+| Saringan dilipat di layar sempit | Supaya data terlihat di layar pertama. |
+| Sumber segar satu baris | Sumber basi atau gagal tetap mendapat kalimat penuh. |
+
+## Tema Cahaya, pilihan pemilik (E)
+
+| Keputusan | Catatan |
+|---|---|
+| Garis lampu menggantikan batang ukuran | Bagian menyala = bagian pasar itu yang bisa ditarik. Garis tidak lagi membandingkan ukuran antarpasar, angkanya yang membandingkan. |
+| Warna hangat hanya berarti "bisa ditarik" | Pengecualiannya merek dan cahaya kursor di atas baris berlampu. Bukan penanda bagus atau buruk. |
+| Gerak kursor menerangkan bendanya | Jam berputar, lonceng berayun, panah ke arahnya, sumber nonaktif gagal menyala, angka menyalakan catatannya. Semua di `src/styles/motion.css` dan `src/components/pointer-light.tsx`. |
+| Batas gerak | Hanya transform dan opacity, sekali jalan, paling lama 600 ms, tanpa geser tata letak. Mati bila pengguna meminta gerak dikurangi. Di layar sentuh hanya nyala awal yang tampil. |
+| Kolom Withdrawable di kiri, Market size di kanan | Mengikuti arah garis lampu. |
 
 ## Batas Cloudflare tingkat gratis
 

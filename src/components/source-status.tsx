@@ -5,6 +5,7 @@ import { dateTimeWita } from "@/lib/format";
 import type { SourceInfo } from "@/lib/types";
 import { coverage } from "@/lib/view";
 import { useData } from "./data";
+import { Icon } from "./icons";
 import { Button, Notice, OutLink, StatusBadge } from "./ui";
 
 export function sourceSentence(s: SourceInfo): string {
@@ -23,7 +24,7 @@ export function SourceLine({ s }: { s: SourceInfo }) {
         {s.status === "error" && (
           <>
             {" "}
-            Percobaan terakhir {dateTimeWita(s.lastAttemptAt)}. <OutLink href={s.url}>Buka {s.label}</OutLink>
+            Last attempt {dateTimeWita(s.lastAttemptAt)}. <OutLink href={s.url}>Open {s.label}</OutLink>
           </>
         )}
       </p>
@@ -31,45 +32,51 @@ export function SourceLine({ s }: { s: SourceInfo }) {
   );
 }
 
-/** Header status data. Kalimat ringkas di aria-live hanya berubah saat status berubah, bukan tiap menit. */
+/**
+ * Header status data. Sumber segar cukup satu baris; sumber bermasalah mendapat kalimat penuh di bawahnya.
+ * Kalimat di aria-live hanya berubah saat status berubah, bukan tiap menit.
+ */
 export function SourceStatus() {
   const { snapshot, sources, loading, failedAt, refresh } = useData();
   const main = sources.filter((s) => s.role === "utama");
-  const word = { ok: "segar", stale: "basi", error: "tidak tersedia", disabled: "nonaktif" } as const;
+  const word = { ok: "fresh", stale: "stale", error: "unavailable", disabled: "inactive" } as const;
   const summary = main.map((s) => `${s.label} ${word[s.status]}`).join(", ");
+  const trouble = main.filter((s) => s.status === "stale" || s.status === "error");
   return (
-    <section className="sources" aria-labelledby="status-judul">
-      <div className="sources-head">
-        <h2 id="status-judul">{coverage(snapshot) || "Status data"}</h2>
+    <section className="sources" aria-label="Data status">
+      <p className="sr" role="status">
+        {summary ? `Data status: ${summary}.` : loading ? copy.loading : ""}
+      </p>
+      <div className="source-strip">
+        <b>{coverage(snapshot) || (loading ? copy.loading : "No data yet")}</b>
+        {main
+          .filter((s) => s.status === "ok" || s.status === "disabled")
+          .map((s) => (
+            <span key={s.id} className="status" data-s={s.status}>
+              <Icon name={s.status} />
+              {s.status === "ok" ? sourceSentence(s) : `${s.label} inactive`}
+            </span>
+          ))}
         <Button variant="ghost" size="sm" icon="refresh" busy={loading} onClick={refresh}>
-          Perbarui data
+          Refresh data
         </Button>
       </div>
-      <p className="sr" role="status">
-        {summary ? `Status data: ${summary}.` : loading ? copy.loading : ""}
-      </p>
-      {main.length > 0 ? (
+      {trouble.length > 0 && (
         <ul>
-          {main.map((s) => (
+          {trouble.map((s) => (
             <SourceLine key={s.id} s={s} />
           ))}
         </ul>
-      ) : (
-        <p className="source">
-          <span className="sk sk-w3" />
-          <span className="sk sk-w3" />
-          <span>{loading ? copy.loading : "Belum ada data."}</span>
-        </p>
       )}
       {failedAt !== null && (
         <Notice status="error">
           <p>
-            Server situs ini tidak menjawab. Percobaan terakhir {dateTimeWita(failedAt)}.{" "}
-            {snapshot ? "Angka di bawah adalah data terakhir yang berhasil dibaca." : "Belum ada angka yang bisa ditampilkan."} Tidak ada dana pengguna
-            yang terlibat, karena situs ini tidak menyentuh dana.
+            This site&apos;s server is not responding. Last attempt {dateTimeWita(failedAt)}.{" "}
+            {snapshot ? "The numbers below are the last data read successfully." : "There are no numbers to show yet."} No user funds are involved, because this
+            site never touches funds.
           </p>
           <Button size="sm" onClick={refresh} busy={loading}>
-            Coba lagi
+            Try again
           </Button>
         </Notice>
       )}

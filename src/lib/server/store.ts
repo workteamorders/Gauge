@@ -46,7 +46,7 @@ export async function load<T>(
   if (!fresh && !backoff) {
     try {
       const got = await fetcher();
-      if (got.sourceReadAt > now + FUTURE_TOLERANCE) throw new UpstreamError("waktu sumber berada di masa depan");
+      if (got.sourceReadAt > now + FUTURE_TOLERANCE) throw new UpstreamError("source time is in the future");
       entry = { ...got, fetchedAt: now, lastAttemptAt: now, error: null };
     } catch (e) {
       const keep = entry && entry.fetchedAt !== null && now - entry.fetchedAt < KEEP_LAST_GOOD ? entry : null;
@@ -55,7 +55,7 @@ export async function load<T>(
         sourceReadAt: keep?.sourceReadAt ?? null,
         fetchedAt: keep?.fetchedAt ?? null,
         lastAttemptAt: now,
-        error: e instanceof UpstreamError ? e.message : "gagal diproses",
+        error: e instanceof UpstreamError ? e.message : "could not be processed",
       };
     }
     await cache.put(id, JSON.stringify(entry), KEEP_LAST_GOOD).catch(() => undefined);
@@ -69,7 +69,7 @@ export async function load<T>(
       fetchedAt: null,
       lastAttemptAt: entry?.lastAttemptAt ?? null,
       ageSeconds: null,
-      message: entry?.error ?? "belum ada data",
+      message: entry?.error ?? "no data yet",
     };
   }
   const ageSeconds = Math.max(0, now - entry.sourceReadAt);

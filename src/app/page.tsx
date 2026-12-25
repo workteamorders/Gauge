@@ -12,11 +12,8 @@ export default function Page() {
   return (
     <div className="wrap stack">
       <div className="page-head">
-        <h1>Pasar Stock Token, dengan sumber di setiap angka</h1>
-        <p>
-          Rate, ukuran, dan likuiditas withdraw dari pasar lending di Robinhood Chain, untuk pemegang Stock Token dan trader. Bertransaksi tetap di protokol
-          asalnya.
-        </p>
+        <h1>Stock Token markets, with a source for every number</h1>
+        <p>Rates, size and withdrawable liquidity from lending markets on Robinhood Chain. Transactions stay with the original protocol.</p>
       </div>
       <SourceStatus />
       <MarketTable />
