@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "updatedAt": 1798125592,
+ "block": 145728219,
+ "nextHalving": 1807126381,
+ "endsAt": 1854300781,
+ "perDay": "146520146520146520146520",
+ "split": {
+  "stockLenders": 6000,
+  "usdgLenders": 4000
+ },
+ "price": {
+  "usd": "0.00025247530951299",
+  "at": 1798125592
+ },
+ "eligibleUsd": {
+  "stockLenders": "16652.837832",
+  "usdgLenders": "7536.742949"
+ }
+}

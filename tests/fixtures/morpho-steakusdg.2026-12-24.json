@@ -1,0 +1,26 @@
+{
+ "state": {
+  "data": {
+   "address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd",
+   "allocated_assets": "598616378154787",
+   "chain_id": 4663,
+   "idle_assets": "0",
+   "last_accrual_timestamp": 1798125679,
+   "last_indexed_block": "145729059",
+   "share_price_ray": "1017263814204360414194271149",
+   "total_assets": "598616378154787",
+   "total_supply": "588457359630930106972567240",
+   "withdrawable_assets": "40753922567274"
+  }
+ },
+ "apy": {
+  "data": {
+   "apy": 0.03787274788642893,
+   "apy_excluding_loss": 0.03787274788642893,
+   "chain_id": 4663,
+   "last_indexed_block": "145729066",
+   "lookback": "six_hours",
+   "vault_address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd"
+  }
+ }
+}

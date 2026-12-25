@@ -1,0 +1,479 @@
+{
+ "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0": {
+  "params": {
+   "chain_id": 4663,
+   "market_id": "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0"
+  },
+  "data": [
+   {
+    "timestamp": 1795737600,
+    "supply_apy": 0.0490664,
+    "borrow_apy": 0.0541009
+   },
+   {
+    "timestamp": 1795824000,
+    "supply_apy": 0.04977,
+    "borrow_apy": 0.0548778
+   },
+   {
+    "timestamp": 1795910400,
+    "supply_apy": 0.0504191,
+    "borrow_apy": 0.0555945
+   },
+   {
+    "timestamp": 1795996800,
+    "supply_apy": 0.0510136,
+    "borrow_apy": 0.0562509
+   },
+   {
+    "timestamp": 1796083200,
+    "supply_apy": 0.049822,
+    "borrow_apy": 0.0553365
+   },
+   {
+    "timestamp": 1796169600,
+    "supply_apy": 0.0433528,
+    "borrow_apy": 0.0502088
+   },
+   {
+    "timestamp": 1796256000,
+    "supply_apy": 0.0370041,
+    "borrow_apy": 0.0450967
+   },
+   {
+    "timestamp": 1796342400,
+    "supply_apy": 0.0308006,
+    "borrow_apy": 0.0399517
+   },
+   {
+    "timestamp": 1796428800,
+    "supply_apy": 0.0246287,
+    "borrow_apy": 0.0346537
+   },
+   {
+    "timestamp": 1796515200,
+    "supply_apy": 0.0185863,
+    "borrow_apy": 0.0293228
+   },
+   {
+    "timestamp": 1796601600,
+    "supply_apy": 0.0126663,
+    "borrow_apy": 0.0239613
+   },
+   {
+    "timestamp": 1796688000,
+    "supply_apy": 0.00852714,
+    "borrow_apy": 0.0200342
+   },
+   {
+    "timestamp": 1796774400,
+    "supply_apy": 0.00955493,
+    "borrow_apy": 0.020143
+   },
+   {
+    "timestamp": 1796860800,
+    "supply_apy": 0.0105086,
+    "borrow_apy": 0.0201448
+   },
+   {
+    "timestamp": 1796947200,
+    "supply_apy": 0.011405,
+    "borrow_apy": 0.0201468
+   },
+   {
+    "timestamp": 1797033600,
+    "supply_apy": 0.0122396,
+    "borrow_apy": 0.0201521
+   },
+   {
+    "timestamp": 1797120000,
+    "supply_apy": 0.0130041,
+    "borrow_apy": 0.020158
+   },
+   {
+    "timestamp": 1797206400,
+    "supply_apy": 0.0136964,
+    "borrow_apy": 0.0201641
+   },
+   {
+    "timestamp": 1797292800,
+    "supply_apy": 0.014313,
+    "borrow_apy": 0.0201667
+   },
+   {
+    "timestamp": 1797379200,
+    "supply_apy": 0.0148605,
+    "borrow_apy": 0.0201695
+   },
+   {
+    "timestamp": 1797465600,
+    "supply_apy": 0.015343,
+    "borrow_apy": 0.0201728
+   },
+   {
+    "timestamp": 1797552000,
+    "supply_apy": 0.0157651,
+    "borrow_apy": 0.0201764
+   },
+   {
+    "timestamp": 1797638400,
+    "supply_apy": 0.0161285,
+    "borrow_apy": 0.0201783
+   },
+   {
+    "timestamp": 1797724800,
+    "supply_apy": 0.0164461,
+    "borrow_apy": 0.0201826
+   },
+   {
+    "timestamp": 1797811200,
+    "supply_apy": 0.0167182,
+    "borrow_apy": 0.0201865
+   },
+   {
+    "timestamp": 1797897600,
+    "supply_apy": 0.0169489,
+    "borrow_apy": 0.0201893
+   },
+   {
+    "timestamp": 1797984000,
+    "supply_apy": 0.0171407,
+    "borrow_apy": 0.0201894
+   },
+   {
+    "timestamp": 1798070400,
+    "supply_apy": 0.0173071,
+    "borrow_apy": 0.0201915
+   }
+  ],
+  "last_indexed_block": "145728984"
+ },
+ "0x21ea2a012b888120e328775c2a7bf6fb4619cf4c4c631ad1c9b6db51f8882d5a": {
+  "params": {
+   "chain_id": 4663,
+   "market_id": "0x21ea2a012b888120e328775c2a7bf6fb4619cf4c4c631ad1c9b6db51f8882d5a"
+  },
+  "data": [
+   {
+    "timestamp": 1795478400,
+    "supply_apy": 0.027668,
+    "borrow_apy": 0.0307264
+   },
+   {
+    "timestamp": 1795564800,
+    "supply_apy": 0.0248452,
+    "borrow_apy": 0.0282223
+   },
+   {
+    "timestamp": 1795651200,
+    "supply_apy": 0.0204179,
+    "borrow_apy": 0.0244901
+   },
+   {
+    "timestamp": 1795737600,
+    "supply_apy": 0.015757,
+    "borrow_apy": 0.0204102
+   },
+   {
+    "timestamp": 1795824000,
+    "supply_apy": 0.0128806,
+    "borrow_apy": 0.0178072
+   },
+   {
+    "timestamp": 1795910400,
+    "supply_apy": 0.00996877,
+    "borrow_apy": 0.0153479
+   },
+   {
+    "timestamp": 1795996800,
+    "supply_apy": 0.00697316,
+    "borrow_apy": 0.0126952
+   },
+   {
+    "timestamp": 1796083200,
+    "supply_apy": 0.00397306,
+    "borrow_apy": 0.00996081
+   },
+   {
+    "timestamp": 1796169600,
+    "supply_apy": 0.00228895,
+    "borrow_apy": 0.00803847
+   },
+   {
+    "timestamp": 1796256000,
+    "supply_apy": 0.00304231,
+    "borrow_apy": 0.00792367
+   },
+   {
+    "timestamp": 1796342400,
+    "supply_apy": 0.00389541,
+    "borrow_apy": 0.00799974
+   },
+   {
+    "timestamp": 1796428800,
+    "supply_apy": 0.00477801,
+    "borrow_apy": 0.0081897
+   },
+   {
+    "timestamp": 1796515200,
+    "supply_apy": 0.00500112,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1796601600,
+    "supply_apy": 0.00486756,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1796688000,
+    "supply_apy": 0.00474826,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1796774400,
+    "supply_apy": 0.00440349,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1796860800,
+    "supply_apy": 0.00307229,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1796947200,
+    "supply_apy": 0.00175394,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797033600,
+    "supply_apy": 0.000447792,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797120000,
+    "supply_apy": 2.36877e-06,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797206400,
+    "supply_apy": 2.36877e-06,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797292800,
+    "supply_apy": 2.36877e-06,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797379200,
+    "supply_apy": 2.36877e-06,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797465600,
+    "supply_apy": 0.0,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797552000,
+    "supply_apy": 0.0,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797638400,
+    "supply_apy": 0.0,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797724800,
+    "supply_apy": 0.0,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797811200,
+    "supply_apy": 0.0,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797897600,
+    "supply_apy": 5.25327e-06,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1797984000,
+    "supply_apy": 0.000159541,
+    "borrow_apy": 0.0
+   },
+   {
+    "timestamp": 1798070400,
+    "supply_apy": 0.000313266,
+    "borrow_apy": 0.000125175
+   }
+  ],
+  "last_indexed_block": "145728984"
+ },
+ "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c": {
+  "params": {
+   "chain_id": 4663,
+   "market_id": "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+  },
+  "data": [
+   {
+    "timestamp": 1795478400,
+    "supply_apy": 0.0147376,
+    "borrow_apy": 0.0163383
+   },
+   {
+    "timestamp": 1795564800,
+    "supply_apy": 0.0141039,
+    "borrow_apy": 0.0156876
+   },
+   {
+    "timestamp": 1795651200,
+    "supply_apy": 0.0140629,
+    "borrow_apy": 0.015648
+   },
+   {
+    "timestamp": 1795737600,
+    "supply_apy": 0.0153543,
+    "borrow_apy": 0.0170002
+   },
+   {
+    "timestamp": 1795824000,
+    "supply_apy": 0.0153131,
+    "borrow_apy": 0.0170958
+   },
+   {
+    "timestamp": 1795910400,
+    "supply_apy": 0.0156463,
+    "borrow_apy": 0.0174447
+   },
+   {
+    "timestamp": 1795996800,
+    "supply_apy": 0.0157099,
+    "borrow_apy": 0.0175164
+   },
+   {
+    "timestamp": 1796083200,
+    "supply_apy": 0.0156164,
+    "borrow_apy": 0.0174184
+   },
+   {
+    "timestamp": 1796169600,
+    "supply_apy": 0.0162197,
+    "borrow_apy": 0.0181387
+   },
+   {
+    "timestamp": 1796256000,
+    "supply_apy": 0.016955,
+    "borrow_apy": 0.018928
+   },
+   {
+    "timestamp": 1796342400,
+    "supply_apy": 0.0155326,
+    "borrow_apy": 0.0175654
+   },
+   {
+    "timestamp": 1796428800,
+    "supply_apy": 0.0153151,
+    "borrow_apy": 0.0173812
+   },
+   {
+    "timestamp": 1796515200,
+    "supply_apy": 0.0146615,
+    "borrow_apy": 0.0168936
+   },
+   {
+    "timestamp": 1796601600,
+    "supply_apy": 0.0141881,
+    "borrow_apy": 0.0165495
+   },
+   {
+    "timestamp": 1796688000,
+    "supply_apy": 0.013709,
+    "borrow_apy": 0.0162498
+   },
+   {
+    "timestamp": 1796774400,
+    "supply_apy": 0.0125247,
+    "borrow_apy": 0.0151907
+   },
+   {
+    "timestamp": 1796860800,
+    "supply_apy": 0.0114594,
+    "borrow_apy": 0.0142393
+   },
+   {
+    "timestamp": 1796947200,
+    "supply_apy": 0.0138896,
+    "borrow_apy": 0.0164868
+   },
+   {
+    "timestamp": 1797033600,
+    "supply_apy": 0.0141748,
+    "borrow_apy": 0.0165871
+   },
+   {
+    "timestamp": 1797120000,
+    "supply_apy": 0.014508,
+    "borrow_apy": 0.016732
+   },
+   {
+    "timestamp": 1797206400,
+    "supply_apy": 0.0145525,
+    "borrow_apy": 0.0167416
+   },
+   {
+    "timestamp": 1797292800,
+    "supply_apy": 0.0147541,
+    "borrow_apy": 0.0168399
+   },
+   {
+    "timestamp": 1797379200,
+    "supply_apy": 0.0151154,
+    "borrow_apy": 0.0170397
+   },
+   {
+    "timestamp": 1797465600,
+    "supply_apy": 0.0149235,
+    "borrow_apy": 0.0167466
+   },
+   {
+    "timestamp": 1797552000,
+    "supply_apy": 0.0125364,
+    "borrow_apy": 0.0144241
+   },
+   {
+    "timestamp": 1797638400,
+    "supply_apy": 0.0124777,
+    "borrow_apy": 0.0143564
+   },
+   {
+    "timestamp": 1797724800,
+    "supply_apy": 0.0124182,
+    "borrow_apy": 0.0142884
+   },
+   {
+    "timestamp": 1797811200,
+    "supply_apy": 0.0125875,
+    "borrow_apy": 0.0143394
+   },
+   {
+    "timestamp": 1797897600,
+    "supply_apy": 0.0127222,
+    "borrow_apy": 0.0143821
+   },
+   {
+    "timestamp": 1797984000,
+    "supply_apy": 0.0128688,
+    "borrow_apy": 0.014439
+   },
+   {
+    "timestamp": 1798070400,
+    "supply_apy": 0.0130382,
+    "borrow_apy": 0.014517
+   }
+  ],
+  "last_indexed_block": "145728984"
+ }
+}

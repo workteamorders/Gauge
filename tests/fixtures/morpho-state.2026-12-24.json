@@ -1,0 +1,218 @@
+{
+ "0x10151e2ac82a820153520d9d77d56de1c84775e23b79bdc11e2e34282d9afa10": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x10151e2ac82a820153520d9d77d56de1c84775e23b79bdc11e2e34282d9afa10",
+   "last_indexed_block": "145728984",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "3343892914",
+   "total_borrow_assets": "3009876230",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "974357814"
+  }
+ },
+ "0x21ea2a012b888120e328775c2a7bf6fb4619cf4c4c631ad1c9b6db51f8882d5a": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x21ea2a012b888120e328775c2a7bf6fb4619cf4c4c631ad1c9b6db51f8882d5a",
+   "last_indexed_block": "145728985",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "88890719",
+   "total_borrow_assets": "80001717",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "38075446"
+  }
+ },
+ "0x66306c087add8907752320b309934abcc354d21626de8115c79df49d9c214edc": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x66306c087add8907752320b309934abcc354d21626de8115c79df49d9c214edc",
+   "last_indexed_block": "145728986",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "957058924",
+   "total_borrow_assets": "7502621",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "31709791"
+  }
+ },
+ "0x7408b08b03e05ffd2d21c797489a0e77a28e4bb36acb4e827c69e805d06272b4": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x7408b08b03e05ffd2d21c797489a0e77a28e4bb36acb4e827c69e805d06272b4",
+   "last_indexed_block": "145728987",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "30537380918",
+   "total_borrow_assets": "27520678642",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "1211814147"
+  }
+ },
+ "0x947ae981cc823024ea00b602f6ea72d049cac05d66ef096198ceeb998651c175": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x947ae981cc823024ea00b602f6ea72d049cac05d66ef096198ceeb998651c175",
+   "last_indexed_block": "145728988",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "121730400",
+   "total_borrow_assets": "109572821",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "973911423"
+  }
+ },
+ "0x95312f02c1dae8407b2c80468a5657a9bd19c45ac277f1a61aa52c11444c5314": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x95312f02c1dae8407b2c80468a5657a9bd19c45ac277f1a61aa52c11444c5314",
+   "last_indexed_block": "145728989",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "2646688404",
+   "total_borrow_assets": "2392223211",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "568448675"
+  }
+ },
+ "0xba01f6625137b692c5dd86afb8e654b4016d7b64e36dfca4124e84bef98bc4d2": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xba01f6625137b692c5dd86afb8e654b4016d7b64e36dfca4124e84bef98bc4d2",
+   "last_indexed_block": "145728990",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "844007513",
+   "total_borrow_assets": "714101846",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "1651800142"
+  }
+ },
+ "0xcaa167af7ba0422c76424fae56167b7db25bf19f4f435215e6dd7d06a943bdac": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xcaa167af7ba0422c76424fae56167b7db25bf19f4f435215e6dd7d06a943bdac",
+   "last_indexed_block": "145728991",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "20001105",
+   "total_borrow_assets": "1001",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "31709791"
+  }
+ },
+ "0xeb1739b2a69dd22a4285d366a06698a01018b37c24d2994fefe19cc72f313613": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xeb1739b2a69dd22a4285d366a06698a01018b37c24d2994fefe19cc72f313613",
+   "last_indexed_block": "145728992",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "153640387688",
+   "total_borrow_assets": "138442063040",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "1216538247"
+  }
+ },
+ "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c",
+   "last_indexed_block": "145728993",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "97692401760",
+   "total_borrow_assets": "87989168175",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "457646449"
+  }
+ },
+ "0x22e4598e5cc16cff0056e72d61c5f1f2f8bf5bbffc22da5277ab196939c8a59e": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x22e4598e5cc16cff0056e72d61c5f1f2f8bf5bbffc22da5277ab196939c8a59e",
+   "last_indexed_block": "145728994",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "200158912",
+   "total_borrow_assets": "160128844",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "75283704"
+  }
+ },
+ "0x51318ab2a26817c793a1c17965388a4f345075d605ffd282a5a496cf92622926": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x51318ab2a26817c793a1c17965388a4f345075d605ffd282a5a496cf92622926",
+   "last_indexed_block": "145728995",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "1036471",
+   "total_borrow_assets": "912425",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "644705526"
+  }
+ },
+ "0x54f3f301f3a45a9c3093269159a3163f321b3992a498829ed16c129d6927c31d": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x54f3f301f3a45a9c3093269159a3163f321b3992a498829ed16c129d6927c31d",
+   "last_indexed_block": "145728996",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "23060334",
+   "total_borrow_assets": "20253718",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "645792964"
+  }
+ },
+ "0x69400cfe81f2ae381b9a9f27076a4d637338379d999e9ffdfbde52f0876312ee": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x69400cfe81f2ae381b9a9f27076a4d637338379d999e9ffdfbde52f0876312ee",
+   "last_indexed_block": "145728997",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "65198103",
+   "total_borrow_assets": "81784",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "31709791"
+  }
+ },
+ "0x6a3c410359177f0a921fc0990373c9ebb8703f079442c566e9d1b3a47dcbab09": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x6a3c410359177f0a921fc0990373c9ebb8703f079442c566e9d1b3a47dcbab09",
+   "last_indexed_block": "145728998",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "27870442",
+   "total_borrow_assets": "24478393",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "645793108"
+  }
+ },
+ "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0",
+   "last_indexed_block": "145728999",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "287378390955",
+   "total_borrow_assets": "252431574894",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "645732996"
+  }
+ },
+ "0xb35a172b251c20798f57c94c00533f68c55d7b887980ea859c3f8327d7879e42": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xb35a172b251c20798f57c94c00533f68c55d7b887980ea859c3f8327d7879e42",
+   "last_indexed_block": "145729000",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "25910131",
+   "total_borrow_assets": "22756502",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "645794230"
+  }
+ },
+ "0xe29c7d3790037800101ecbad9c45de2067698d206cbcab7c25069a9f43c9eb98": {
+  "data": {
+   "chain_id": 4663,
+   "market_id": "0xe29c7d3790037800101ecbad9c45de2067698d206cbcab7c25069a9f43c9eb98",
+   "last_indexed_block": "145729001",
+   "last_accrual_timestamp": 1798124705,
+   "total_supply_assets": "1669184407",
+   "total_borrow_assets": "1502391255",
+   "fee_wad": "0",
+   "rate_at_target_per_second_wad": "975419972"
+  }
+ }
+}

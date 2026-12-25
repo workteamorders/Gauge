@@ -1,0 +1,55 @@
+{
+  "name": "gauge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/libre-franklin": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fast-check": "5.0.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "viem": "2.58.15",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/csp.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx scripts/server.ts",
+    "start:contoh": "tsx scripts/server.ts --contoh",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "brand:check": "node scripts/check.mjs brand",
+    "copy:check": "node scripts/check.mjs copy",
+    "tokens:check": "node scripts/check.mjs tokens",
+    "guard:no-write": "node scripts/check.mjs write",
+    "links:check": "node scripts/check.mjs links",
+    "secrets:check": "node scripts/check.mjs secrets",
+    "og": "node scripts/og.mjs",
+    "verify:tokens": "tsx scripts/verify-tokens.ts",
+    "check": "pnpm typecheck && pnpm test && pnpm brand:check && pnpm copy:check && pnpm tokens:check && pnpm guard:no-write && pnpm build && pnpm links:check && pnpm secrets:check"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

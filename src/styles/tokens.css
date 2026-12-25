@@ -1,0 +1,95 @@
+/* Satu-satunya berkas yang boleh memuat nilai warna, ukuran, jarak, dan durasi. Diperiksa `pnpm tokens:check`. */
+:root {
+  color-scheme: light;
+
+  /* Permukaan */
+  --surface: #f0f2f1;
+  --surface-2: #e1e5e4;
+  --surface-3: #f8f9f8;
+  --scrim: rgb(35 28 43 / 0.5);
+
+  /* Teks */
+  --text: #231c2b;
+  --text-muted: #5a5363;
+  --text-on-accent: #f8f9f8;
+
+  /* Aksen: tinta stempel */
+  --accent: #5a2a6e;
+  --accent-strong: #421c53;
+  --accent-soft: #e4dbe8;
+  --series-2: #1d5f7a;
+
+  /* Status, hanya untuk keadaan data */
+  --ok: #1d5f7a;
+  --warning: #855000;
+  --danger: #a3262a;
+  --info: #5a2a6e;
+  --off: #5a6067;
+
+  /* Garis */
+  --rule: #c3c9c8;
+  --rule-strong: #231c2b;
+  --control-border: #777d80;
+  --line: 1px;
+  --focus: 3px;
+
+  /* Huruf */
+  --font-display: "Source Serif", "Source Serif Fallback", Georgia, serif;
+  --font-body: "Libre Franklin", "Libre Franklin Fallback", "Helvetica Neue", sans-serif;
+  --t-0: 0.8125rem;
+  --t-1: 0.875rem;
+  --t-2: 1rem;
+  --t-3: 1.1875rem;
+  --t-4: 1.4375rem;
+  --t-5: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --t-6: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);
+  --lh-tight: 1.12;
+  --lh-snug: 1.35;
+  --lh-body: 1.6;
+  --w-normal: 420;
+  --w-medium: 560;
+  --w-bold: 660;
+
+  /* Jarak */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Bidang */
+  --page: 1360px;
+  --margin-col: 264px;
+  --measure: 68ch;
+  --touch: 44px;
+  --icon: 18px;
+  --radius: 0;
+  --row-pad: 12px;
+
+  /* Elevasi: datar (tanpa apa pun), terangkat (beda permukaan), melayang (garis tegas + tirai) */
+  --z-sticky: 5;
+  --z-bar: 20;
+  --z-toast: 40;
+
+  /* Gerak: tenang dan singkat, seperti membalik halaman */
+  --d-1: 100ms;
+  --d-2: 180ms;
+  --d-3: 280ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-density="rapat"] {
+  --row-pad: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-1: 1ms;
+    --d-2: 1ms;
+    --d-3: 1ms;
+  }
+}

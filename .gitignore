@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.wrangler
+.env*
+!.env.example
+.dev.vars
+test-results
+playwright-report
+.lighthouse
+*.tsbuildinfo
+next-env.d.ts
+_to_delete

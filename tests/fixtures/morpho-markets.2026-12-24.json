@@ -1,0 +1,221 @@
+{
+ "data": [
+  {
+   "chain_id": 4663,
+   "market_id": "0x10151e2ac82a820153520d9d77d56de1c84775e23b79bdc11e2e34282d9afa10",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+   "oracle_address": "0xb9BdE79161100a218D8B036CBf69cbcdFb71440a",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x21ea2a012b888120e328775c2a7bf6fb4619cf4c4c631ad1c9b6db51f8882d5a",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+   "oracle_address": "0x90805011F903b1d31CE2A3C6DBfDCCff282B30B4",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x66306c087add8907752320b309934abcc354d21626de8115c79df49d9c214edc",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+   "oracle_address": "0xC5b8A6C5fDF14f9744dB1C8595f49E42Ce23031a",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x7408b08b03e05ffd2d21c797489a0e77a28e4bb36acb4e827c69e805d06272b4",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+   "oracle_address": "0x75e5f0E2Fa72E6633371868EC62Ddeaf534914D0",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "770000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x947ae981cc823024ea00b602f6ea72d049cac05d66ef096198ceeb998651c175",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+   "oracle_address": "0xc03399C6b3179859f0104Be26AeE6F20F83589f3",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x95312f02c1dae8407b2c80468a5657a9bd19c45ac277f1a61aa52c11444c5314",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+   "oracle_address": "0x418dA8bE2D981f152fd9Fc64ED42BE2Cdea52c5A",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xba01f6625137b692c5dd86afb8e654b4016d7b64e36dfca4124e84bef98bc4d2",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+   "oracle_address": "0xE8F50Ad9C0d52dd90c324d63Ae936681e6736B2D",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xcaa167af7ba0422c76424fae56167b7db25bf19f4f435215e6dd7d06a943bdac",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+   "oracle_address": "0xA39F2c101bCc19aD5d0C7b83281F94a5ADe2a344",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xeb1739b2a69dd22a4285d366a06698a01018b37c24d2994fefe19cc72f313613",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+   "oracle_address": "0xae67AE490E82F186F34977Cb6ed117b2585ECf6F",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "770000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+   "oracle_address": "0x37CF511fA79B8446f1C23D6a81Df117F28240bE0",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x22e4598e5cc16cff0056e72d61c5f1f2f8bf5bbffc22da5277ab196939c8a59e",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+   "oracle_address": "0xe343124476849d6F161E380d682b9603e97903d3",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x51318ab2a26817c793a1c17965388a4f345075d605ffd282a5a496cf92622926",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xa30FA36Db767ad9eD3f7a60fC79526fB4d56D344",
+   "oracle_address": "0x0d8B5888Cd45Cd83752700b0b364aEd1D99667A9",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x54f3f301f3a45a9c3093269159a3163f321b3992a498829ed16c129d6927c31d",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+   "oracle_address": "0x8f726c7021745668b2B014cc0fb09B40De90D5d8",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x69400cfe81f2ae381b9a9f27076a4d637338379d999e9ffdfbde52f0876312ee",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+   "oracle_address": "0xf7282cD4277296D41d6Fdb80e2fBD73f03881B6C",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x6a3c410359177f0a921fc0990373c9ebb8703f079442c566e9d1b3a47dcbab09",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+   "oracle_address": "0x35d43FF0dA691D4B1B5dC4dE658283612cb35673",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "770000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xD5f3879160bc7c32ebb4dC785F8a4F505888de68",
+   "oracle_address": "0xb245B8073Ff100341b53458231e706B678a8AcF8",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "770000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xb35a172b251c20798f57c94c00533f68c55d7b887980ea859c3f8327d7879e42",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x12f190a9F9d7D37a250758b26824B97CE941bF54",
+   "oracle_address": "0x4EB423aD51d9b63DA3188fa1fD00FD307E09026b",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "770000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xe29c7d3790037800101ecbad9c45de2067698d206cbcab7c25069a9f43c9eb98",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+   "oracle_address": "0x21167CE53F2cD12Be8bC8525e0Fda8474B042158",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "625000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x0309c02dabf0be02682af1a2bde9a457f4df0f0b6bc889cde3f948e5315e4114",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xde770c84FE66E063336b31737cFE9790f18c4087",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "915000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x127353ba63e08f74d8e9ce8a1c2b41b5f89c7167135b1c09fbed34a71b4cb06b",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "860000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x1efd13a2d1dc66a2466e7c25820537028e604791f00454d9c686fdfbf70f404d",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xFEd493F38c1aAcb4EA4e6A11F8b9287849EE0096",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "915000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x40858070814a57FdF33a613ae84fE0a8b4a874f7",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "915000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0xFEd493F38c1aAcb4EA4e6A11F8b9287849EE0096",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "915000000000000000"
+  },
+  {
+   "chain_id": 4663,
+   "market_id": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+   "loan_token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "collateral_token": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+   "oracle_address": "0x0000000000000000000000000000000000000000",
+   "irm_address": "0x2BD3d5965B26B51814AC95127B2b80dD6CcC0fa1",
+   "lltv_wad": "915000000000000000"
+  }
+ ],
+ "cursor": null
+}
