@@ -16,6 +16,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
     "fast-check": "5.0.1",
     "tsx": "^4.23.16",
     "typescript": "~5.9.3",
@@ -40,9 +41,11 @@
     "guard:no-write": "node scripts/check.mjs write",
     "links:check": "node scripts/check.mjs links",
     "secrets:check": "node scripts/check.mjs secrets",
+    "vercel:api": "node scripts/vercel-api.mjs",
+    "vercel:check": "node scripts/vercel-api.mjs --cek",
     "og": "node scripts/og.mjs",
     "verify:tokens": "tsx scripts/verify-tokens.ts",
-    "check": "pnpm typecheck && pnpm test && pnpm brand:check && pnpm copy:check && pnpm tokens:check && pnpm guard:no-write && pnpm build && pnpm links:check && pnpm secrets:check"
+    "check": "pnpm typecheck && pnpm test && pnpm brand:check && pnpm copy:check && pnpm tokens:check && pnpm guard:no-write && pnpm vercel:check && pnpm build && pnpm links:check && pnpm secrets:check"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

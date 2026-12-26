@@ -71,6 +71,14 @@ Tidak ada teks di sumber pihak ketiga yang mencoba memberi perintah.
 | Batas gerak | Hanya transform dan opacity, sekali jalan, paling lama 600 ms, tanpa geser tata letak. Mati bila pengguna meminta gerak dikurangi. Di layar sentuh hanya nyala awal yang tampil. |
 | Kolom Withdrawable di kiri, Market size di kanan | Mengikuti arah garis lampu. |
 
+## Hosting Vercel
+
+| Keputusan | Catatan |
+|---|---|
+| Satu isi, dua pintu masuk | `src/lib/server/handler.ts` dipakai Cloudflare (`functions/`) dan Vercel (`api/`). |
+| Fungsi Vercel dikemas dan disimpan di repo | Tanpa dikemas, build lolos tetapi fungsi mati saat dipanggil karena impor tidak ditemukan. Terbukti dengan `vercel build` pada 26 Desember 2026. |
+| `vercel.json` mengulang isi `public/_headers` | Vercel tidak membaca `_headers`. Uji unit menjaga keduanya sama. |
+
 ## Batas Cloudflare tingkat gratis
 
 Dibaca 24 Desember 2026: 100.000 permintaan per hari, CPU 10 ms per permintaan, 50 subrequest per permintaan, 50 panggilan Cache API per permintaan, 6 koneksi serentak. Aset statis gratis. Cache berlaku per pusat data, jadi anggaran hulu di `SOURCES.md` juga per pusat data.

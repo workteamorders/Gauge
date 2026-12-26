@@ -22,13 +22,13 @@ pnpm start:contoh   # http://localhost:4173, data CONTOH dari fixture 24 Des 202
 ```bash
 pnpm check          # tipe, uji unit, semua penjaga, build, tautan, rahasia
 pnpm exec playwright install chromium
-pnpm test:e2e       # 31 uji alur, aksesibilitas, dan jaringan
+pnpm test:e2e       # 45 uji alur, aksesibilitas, dan jaringan
 pnpm verify:tokens  # cocokkan config/tokens.ts dengan registry resmi dan rantai
 ```
 
 ## Variabel lingkungan
 
-Pasang di Cloudflare Pages, menu Settings, Variables and Secrets, sebagai Secret. Jangan ditulis di repo dan jangan diberi awalan `NEXT_PUBLIC_`.
+Pasang di Vercel (Settings, Environment Variables) atau Cloudflare Pages (Settings, Variables and Secrets). Jangan ditulis di repo dan jangan diberi awalan `NEXT_PUBLIC_`.
 
 | Nama | Wajib | Guna | Bila kosong |
 |---|---|---|---|
@@ -36,6 +36,12 @@ Pasang di Cloudflare Pages, menu Settings, Variables and Secrets, sebagai Secret
 | `MORPHO_API_KEY` | Sebelum rilis | Morpho Read API lewat host privat | `api.morpho.org` tanpa kunci |
 
 `GAUGE_INDEKS=1` adalah variabel saat **build**. Tanpa itu, mesin pencari ditolak.
+
+## Vercel
+
+- Pengaturan bawaan Next.js cukup. `vercel.json` mengatur build, header keamanan, dan batas waktu fungsi.
+- Data dilayani `api/snapshot.js`. Berkas itu hasil kemasan `src/lib/server/vercel.ts`. Setelah mengubah apa pun di `src/lib/server`, `src/lib/schema`, `src/lib/normalize`, atau `config`, jalankan `pnpm vercel:api` lalu commit. `pnpm check` menolak bila berkasnya tertinggal.
+- Salinan data terakhir hanya ada di memori instans dan CDN 20 detik, jadi instans baru membaca ulang semua sumber.
 
 ## Cloudflare Pages
 

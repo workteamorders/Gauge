@@ -6,7 +6,7 @@
 |---|---|
 | 14 kriteria brief bagian 10 | Lolos, masing-masing punya uji di `tests/e2e/situs.spec.ts` bernomor sama |
 | Uji unit | 49 lolos |
-| Uji alur | 31 lolos, Chromium, termasuk 4 uji gerak kursor |
+| Uji alur | 45 lolos, Chromium, termasuk 14 uji fitur dan 4 uji gerak kursor |
 | Aksesibilitas axe, WCAG 2.2 AA | 0 pelanggaran, 10 halaman, 390 dan 1440px |
 | Gulir horizontal | Tidak ada, 10 halaman, 360 sampai 1920px |
 | `guard:no-write`, `brand`, `copy`, `tokens`, `links`, `secrets` | 0 temuan |
@@ -27,7 +27,8 @@ Tanpa `GAUGE_INDEKS=1` skor SEO sekitar 65, karena mesin pencari sengaja ditolak
 
 ## Belum terbukti
 
-- **Aliran data langsung dari sumber lewat fungsi ini.** Lingkungan build tidak bisa menghubungi host sumber. Skema dibuat dari respons nyata, tetapi jalankan `pnpm start` sekali dan pastikan Borro dan Morpho "Data segar".
+- **Jalur jaringan dari server ke sumber.** Pada 26 Desember 2026 jawaban asli Borro dan Morpho dibaca lewat peramban lalu dimasukkan ke fungsi ini: skema diterima, 47 pasar tampil, dan angka 33 pasar dicocokkan dengan sumber tanpa selisih. Yang belum dijalankan hanya fungsi yang mengambil sendiri lewat jaringan. Jalankan `pnpm start` sekali untuk memastikannya.
+- RPC publik belum teruji dari peramban karena CORS. Bila RPC gagal, waktu blok diambil dari Morpho, dan jalur itu teruji.
 - Batas CPU 10 ms di Cloudflare sungguhan.
 - Pembaca layar sungguhan, Safari, Firefox, dan zoom 200% manual.
 - Notifikasi peramban di perangkat nyata.

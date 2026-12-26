@@ -81,9 +81,15 @@ export function evaluate(
   return { rules: next, fired };
 }
 
-/** Memasang ulang alert yang sudah terpicu, dengan pembanding baru. */
-export function rearm(rule: AlertRule, value: number | null): AlertRule {
-  return { ...rule, status: "aktif", holdReason: null, hit: null, reference: value };
+/** Memasang ulang alert yang sudah terpicu, dengan pembanding baru. Tanpa nilai segar, alert langsung tertahan. */
+export function rearm(rule: AlertRule, value: number | null, holdReason: string): AlertRule {
+  return { ...rule, status: value === null ? "ditahan" : "aktif", holdReason: value === null ? holdReason : null, hit: null, reference: value };
+}
+
+/** Nilai sudah melewati ambang, jadi alert baru berbunyi setelah nilainya kembali lalu melewatinya lagi. */
+export function alreadyPast(kind: AlertKind, value: number | null, threshold: number | null): boolean {
+  if (value === null || threshold === null) return false;
+  return kind === "naik" ? value >= threshold : kind === "turun" ? value <= threshold : false;
 }
 
 export function isAlertRule(v: unknown): v is AlertRule {

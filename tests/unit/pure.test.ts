@@ -121,7 +121,8 @@ describe("alert", () => {
     );
   });
   it("pasang ulang dan masukan persen", () => {
-    expect(rearm(rule({ status: "terpicu" }), 0.05)).toMatchObject({ status: "aktif", reference: 0.05, hit: null });
+    expect(rearm(rule({ status: "terpicu" }), 0.05, "x")).toMatchObject({ status: "aktif", reference: 0.05, hit: null });
+    expect(rearm(rule({ status: "terpicu" }), null, "x")).toMatchObject({ status: "ditahan", holdReason: "x" });
     expect(parsePercent("3,5")).toBeCloseTo(0.035);
     for (const bad of ["", "abc", "-1", "0", "1,2,3", "99999999"]) expect(parsePercent(bad)).toBeNull();
   });

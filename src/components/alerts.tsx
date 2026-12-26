@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { HELD_MISSING, metricLabel, parsePercent, rearm, type AlertKind, type AlertMetric, type AlertRule } from "@/lib/alerts";
+import { alreadyPast, HELD_MISSING, metricLabel, parsePercent, rearm, type AlertKind, type AlertMetric, type AlertRule } from "@/lib/alerts";
 import { copy } from "@/lib/copy";
 import { dateTimeWita, percent } from "@/lib/format";
 import { readStore, writeStore } from "@/lib/storage";
@@ -106,6 +106,7 @@ export function Alerts() {
 
   const row = rows.find((r) => r.id === rowId);
   const value = row?.[metric] ?? null;
+  const past = alreadyPast(kind, value, parsePercent(threshold));
   const held = sources.find((s) => s.id === row?.sourceId)?.status;
   const sorted = arrange(rows, defaultFilter, defaultSort);
 
@@ -185,7 +186,7 @@ export function Alerts() {
           maxLength={10}
           value={threshold}
           error={errors.threshold}
-          help={row ? `Current value: ${value === null ? copy.missing : percent(value)}` : undefined}
+          help={row ? `Current value: ${value === null ? copy.missing : percent(value)}${past ? ". Already past this threshold, so the alert waits until the value moves back and crosses it again." : ""}` : undefined}
           onChange={(e) => {
             setThreshold(e.target.value);
             /** Galat hilang begitu isian benar, bukan saat blur, supaya tombol tidak bergeser ketika sedang diklik. */
@@ -217,8 +218,8 @@ export function Alerts() {
                 onDelete={() => setDeleting(a)}
                 onRearm={() => {
                   const r = rows.find((x) => x.id === a.rowId);
-                  const live = sources.find((s) => s.id === r?.sourceId)?.status === "ok";
-                  setAlerts((p) => p.map((x) => (x.id === a.id ? rearm(x, live ? (r?.[a.metric] ?? null) : null) : x)));
+                  const live = sources.find((s) => s.id === r?.sourceId)?.status === "ok" && !(a.metric === "rewardRate" && r?.rewardStale);
+                  setAlerts((p) => p.map((x) => (x.id === a.id ? rearm(x, live ? (r?.[a.metric] ?? null) : null, live ? HELD_MISSING : copy.alertHeld) : x)));
                 }}
               />
             ))}
